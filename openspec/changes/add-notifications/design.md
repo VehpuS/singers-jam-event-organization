@@ -1,0 +1,28 @@
+# Design
+
+## Context
+
+About 15 singers, all already in a group chat with the organizer. iOS web push works only for installed PWAs (iOS 16.4+).
+
+## Goals / Non-Goals
+
+**Goals:**
+- Quiet by default; no message a singer didn't opt into.
+- The organizer stays the voice of the event.
+
+**Non-Goals:**
+- Email, SMS or WhatsApp API integration.
+
+## Decisions
+
+- **Inbox triggers:** suggestion accepted/rejected (with feedback), playlist locked, performance application decided, waive-surprise request, deadline reminders (3 days and 1 day before the lock).
+- **Suggested message triggers:** "suggestions close in 3 days", "the playlist is locked, here's what to prep", "the <part> part on <song> is still open", event-day logistics. Each draft has copy-to-clipboard and, where push is on, "send as push".
+- **Push:** Web Push with VAPID from the service worker; categories mirror the inbox triggers. The permission prompt appears only after a singer takes a first action (e.g. first claim), and on iOS only after the app is installed.
+
+## Risks / Trade-offs
+
+- Push setup on iOS is fiddly for users → inbox and suggested messages work without it, so push is a stretch goal.
+
+## Open Questions
+
+- Is push in v1 or v1.1? The plan marks it as a stretch goal.
