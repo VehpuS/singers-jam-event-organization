@@ -32,12 +32,13 @@
       btn.type = 'button'; btn.textContent = text; btn.setAttribute('aria-pressed', String(val === current));
       btn.addEventListener('click', () => {
         wrap.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true'); store.set(key, val); onPick(val);
+        btn.setAttribute('aria-pressed', 'true'); store.set(key, val); onPick(val); fit();
       });
       wrap.append(btn);
     });
     return box;
   }
+  let hint = null;
   const note = document.querySelector('.mock-note');
   if (note) {
     const sw = document.createElement('div'); sw.className = 'mock-switch';
@@ -55,7 +56,35 @@
       sw.append(o);
     }
     note.append(sw);
+    hint = document.createElement('div'); hint.className = 'mock-hint'; hint.hidden = true; note.append(hint);
   }
-  applyTheme(); applyOrient();
+  // Fit each device frame to the viewing window without cropping it.
+  function fit() {
+    let minZoom = 1;
+    document.querySelectorAll('.stage').forEach(stage => {
+      const cs = getComputedStyle(stage);
+      const avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      stage.querySelectorAll(':scope > .phone, :scope > .desktop, :scope > .tv').forEach(el => {
+        el.style.zoom = '';
+        const w = el.offsetWidth;
+        el.style.zoom = w > avail ? String(Math.max(0.2, avail / w)) : '';
+        minZoom = Math.min(minZoom, w > avail ? avail / w : 1);
+      });
+    });
+    if (hint) hint.hidden = minZoom > 0.8;
+    if (hint) hint.textContent = 'Scaled to ' + Math.round(minZoom * 100) + '% to fit this window. Pinch to zoom, or rotate your device.';
+  }
+  // Hide the fold marker on landscape phones whose content fits the first view.
+  function markFold() {
+    document.querySelectorAll('.phone.landscape').forEach(ph => {
+      ph.classList.remove('fits');
+      ph.style.zoom = '';
+      ph.classList.toggle('fits', ph.offsetHeight <= 392);
+    });
+  }
+  const _fit = fit; fit = function () { markFold(); _fit(); };
+  const applyOrientAndFit = () => { applyOrient(); fit(); };
+  applyTheme(); applyOrientAndFit();
+  window.addEventListener("resize", fit);
   mq.addEventListener('change', () => { if (theme === 'auto') applyTheme(); });
 }
