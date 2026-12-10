@@ -26,6 +26,7 @@
 - [ ] 4.3 Route guards for admin pages
 - [ ] 4.4 Light/dark design tokens, theme follows the device with a per-device Light/Dark/Auto override
 - [ ] 4.5 Portrait and landscape layouts (side rail and two-column flow on landscape phones); no orientation lock in the manifest
+- [ ] 4.6 Accessibility baseline: `field-line` token, 44px touch targets, native `<dialog>` sheets with Cancel, reduced motion; check each screen with an automated accessibility scan
 
 ## 5. Operations
 
