@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Song pool and review (admin)</title><link rel="stylesheet" href="../mock.css"></head>
+<body>
+<div class="mock-note">Mock · add-song-suggestions-and-part-claims · Admin, desktop · Reviewing suggestions against the theme, with coverage and materials per song. <a href="../index.html">All mocks</a></div>
+<div class="stage">
+<div class="desktop">
+  <div class="topbar"><span class="title">Singer Jam · Admin</span><span class="avatar">DG</span></div>
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="event">Characters in Conflict</div>
+      <a>Setup</a><a>Attendees</a><a class="on">Songs</a><a>Playlist</a><a>Warmups</a><a>Performances</a><a>Run of show</a><a>Messages</a>
+    </nav>
+    <main class="main">
+      <div class="row between"><h1>Songs</h1><div class="row"><a class="btn">Add from library</a><a class="btn primary">Add a song</a></div></div>
+      <div class="card stack">
+        <div class="row between"><h2>Waiting for review <span class="chip accent">2</span></h2></div>
+        <table>
+          <tr><th>Song</th><th>Suggested by</th><th>Parts</th><th></th></tr>
+          <tr><td><b>Confrontation</b><br><span class="small muted">Jekyll &amp; Hyde</span></td><td>Avi R.</td><td>Jekyll, Hyde</td><td style="text-align:right"><a class="btn small">Accept</a> <a class="btn small">Reject…</a></td></tr>
+          <tr><td><b>Happy Birthday</b><br><span class="small muted">Traditional</span></td><td>Tom K.</td><td>Melody</td><td>
+            <div class="stack">
+              <div class="field"><label>Feedback (required to reject)</label><div class="input">Fun, but there's no conflict here. Try a duet where the characters disagree!</div></div>
+              <div class="row" style="justify-content:flex-end"><a class="btn small">Cancel</a><a class="btn small primary">Reject with feedback</a></div>
+            </div></td></tr>
+        </table>
+      </div>
+      <div class="card stack">
+        <div class="row between"><h2>Accepted <span class="chip">18</span></h2><span class="small muted">Sorted by coverage</span></div>
+        <table>
+          <tr><th>Song</th><th>Parts covered</th><th>Materials</th><th>Singers</th><th>Min</th></tr>
+          <tr><td><b>One Day More</b><br><span class="small muted">Les Misérables</span></td><td><div class="bar ok"><i style="width:100%"></i></div><span class="small">6 of 6</span></td><td><div class="bar"><i style="width:100%"></i></div><span class="small">Complete</span></td><td>11</td><td>4</td></tr>
+          <tr><td><b>What Is This Feeling?</b><br><span class="small muted">Wicked</span></td><td><div class="bar ok"><i style="width:100%"></i></div><span class="small">3 of 3</span></td><td><div class="bar"><i style="width:75%"></i></div><span class="small">No part tracks</span></td><td>7</td><td>4</td></tr>
+          <tr><td><b>A Heart Full of Love</b><br><span class="small muted">Les Misérables</span></td><td><div class="bar warn"><i style="width:67%"></i></div><span class="small">2 of 3 · <span style="color:var(--bad)">Éponine open</span></span></td><td><div class="bar"><i style="width:50%"></i></div><span class="small">No sheet music, no tracks</span></td><td>3</td><td>3</td></tr>
+          <tr><td><b>Take Me or Leave Me</b><br><span class="small muted">Rent</span></td><td><div class="bar warn"><i style="width:50%"></i></div><span class="small">1 of 2 · <span style="color:var(--bad)">Joanne open</span></span></td><td><div class="bar"><i style="width:75%"></i></div><span class="small">No part tracks</span></td><td>2</td><td>4</td></tr>
+          <tr><td><b>Il core vi dono</b><br><span class="small muted">Così fan tutte</span></td><td><div class="bar warn"><i style="width:0%"></i></div><span class="small">0 of 2</span></td><td><div class="bar"><i style="width:25%"></i></div><span class="small">Recording only</span></td><td>0</td><td>5</td></tr>
+        </table>
+      </div>
+      <div class="card stack">
+        <h2>Rejected <span class="chip">1</span></h2>
+        <p class="small muted">Defying Gravity (Wicked) · "Great song, but it's a solo. Can you find one with two sides?" · suggested by Noa L.</p>
+      </div>
+    </main>
+  </div>
+</div>
+</div>
+</body></html>

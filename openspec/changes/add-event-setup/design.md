@@ -35,6 +35,13 @@ One organizer creates one event. Singers arrive through a shared link (likely po
 - A leaked invite link lets strangers join → admin can regenerate the link and remove attendees.
 - Lazy status changes mean a page open across the deadline may show stale state until refresh → acceptable at this scale.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Event setup (admin)](../../mocks/add-event-setup/admin-event-setup.html)
+- [Event home (participant)](../../mocks/add-event-setup/participant-event-home.html)
+
 ## Open Questions
 
 - When is the first jam? The default deadlines and the build timeline count back from that date.

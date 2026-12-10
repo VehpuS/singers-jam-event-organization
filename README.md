@@ -23,6 +23,8 @@ The changes are listed in build order. Each folder has a `proposal.md` (why and 
 | 7 | [`add-live-show`](openspec/changes/add-live-show/) | run-of-show, live-facilitation, live-participation |
 | 8 | [`add-notifications`](openspec/changes/add-notifications/) | in-app-notifications, suggested-messages, web-push |
 
+HTML mocks of the key screens for every mode (admin, participant, shared screen, live phones) are in [`openspec/mocks/`](openspec/mocks/index.html); open `index.html` in a browser. Each change's `design.md` links its mocks.
+
 `openspec/specs/` is empty on purpose: specs describe what is built, and each change's specs move there when the change is implemented and archived.
 
 **Not in v1:** sign-in without Google, co-organizers, chapters, importing from past events, after-event feedback, in-app sheet music rendering, email of any kind. Phase 2 (running it again) adds event cloning, imports from past events, co-organizers and feedback. Phase 3 (more people and chapters) adds chapters, 50+ singer events with a proper optimizer, an in-app MusicXML viewer and calendar export.

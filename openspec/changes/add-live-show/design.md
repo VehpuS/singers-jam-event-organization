@@ -27,6 +27,14 @@ One room, one screen, about 15 phones, about 3 hours. Venue Wi-Fi may be weak.
 - Weak venue Wi-Fi → phones show the last known state with a "reconnecting" badge; the screen laptop can use a wired or hotspot connection.
 - Polling adds load if events grow → swap to pub/sub later.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Facilitation screen (TV)](../../mocks/add-live-show/facilitation-screen.html)
+- [Admin remote and live participation](../../mocks/add-live-show/live-phones.html)
+- [Run of show builder (admin)](../../mocks/add-live-show/run-of-show-builder.html)
+
 ## Open Questions
 
 - None specific to this change.

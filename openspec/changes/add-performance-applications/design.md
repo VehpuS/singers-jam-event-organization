@@ -25,6 +25,12 @@ A handful of acts per event. The performance segment defaults to 30 minutes.
 
 - A playback act needs audio at the venue → the application includes a playback link field and a note for tech needs.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Performance applications](../../mocks/add-performance-applications/apply-and-review.html)
+
 ## Open Questions
 
 - None specific to this change beyond the global ones in the README.

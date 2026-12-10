@@ -24,6 +24,12 @@ The warmup segment is a short ordered list of exercises, each with an intended d
 
 - Wiki edits to an exercise change it for every event that uses it → acceptable in v1 (one event); revisit with Phase 2 import.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Warmup planner (admin)](../../mocks/add-exercise-library/admin-warmup-planner.html)
+
 ## Open Questions
 
 - None specific to this change beyond the global ones in the README.

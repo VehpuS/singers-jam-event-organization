@@ -23,6 +23,12 @@ About 15 singers, all already in a group chat with the organizer. iOS web push w
 
 - Push setup on iOS is fiddly for users → inbox and suggested messages work without it, so push is a stretch goal.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Inbox and suggested messages](../../mocks/add-notifications/inbox-and-messages.html)
+
 ## Open Questions
 
 - Is push in v1 or v1.1? The plan marks it as a stretch goal.

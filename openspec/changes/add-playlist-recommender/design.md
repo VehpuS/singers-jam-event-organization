@@ -40,6 +40,13 @@ Inputs are small (tens of songs, about 15 singers), so a greedy algorithm in pla
 - Greedy picks can miss a better combination → admin overrides and three options cover that at this scale.
 - Singers who claim only rare songs may still be left out if those songs can't be covered → the participation report makes this visible.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Playlist options (admin)](../../mocks/add-playlist-recommender/admin-playlist-options.html)
+- [My prep (participant)](../../mocks/add-playlist-recommender/singer-prep.html)
+
 ## Open Questions
 
 - None. The organizer confirmed on 2026-12-10 that the inclusion pass (every singer gets at least one song) comes before filling by coverage.

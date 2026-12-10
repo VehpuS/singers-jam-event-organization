@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Facilitation screen (TV)</title><link rel="stylesheet" href="../mock.css">
+<style>
+ .tv { width: 1280px; max-width: 100%; aspect-ratio: 16/9; background: #15131a; color: #f3f1f6; border-radius: 10px; padding: 36px 44px; display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr auto; gap: 20px 40px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+ .tv .seg { grid-column: 1 / 3; display:flex; justify-content: space-between; align-items: center; color:#b9b3c4; font-size: 1.1rem; }
+ .tv .timer { font-size: 2.4rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+ .tv h1 { font-size: 3.2rem; color: #fff; }
+ .tv .parts { display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 1.35rem; margin-top: 18px; }
+ .tv .parts b { color: #c9b6ff; display:block; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+ .tv .lyrics { background: #221f29; border-radius: 12px; padding: 20px 24px; font-size: 1.35rem; line-height: 1.6; color: #e6e2ec; overflow: hidden; }
+ .tv .lyrics .who { color: #c9b6ff; font-size: .95rem; }
+ .tv .next { grid-column: 1 / 3; display:flex; gap: 28px; color:#b9b3c4; font-size: 1.1rem; border-top: 1px solid #2d2935; padding-top: 14px; }
+ .tv .next b { color: #fff; }
+</style></head>
+<body>
+<div class="mock-note">Mock · add-live-show · Live facilitation, laptop on a TV or projector (16:9) · Opened through the view-only screen link; no controls. <a href="../index.html">All mocks</a></div>
+<div class="stage">
+  <div class="tv">
+    <div class="seg"><span>GROUP JAM · song 4 of 16</span><span class="timer">02:41</span></div>
+    <div>
+      <div style="color:#b9b3c4">Les Misérables</div>
+      <h1>A Heart Full of Love</h1>
+      <div class="parts">
+        <div><b>Marius</b>Avi R.</div>
+        <div><b>Cosette</b>Noa L., Maya S.</div>
+        <div><b>Éponine</b><span style="color:#ffb4a8">Open: anyone can jump in</span></div>
+      </div>
+    </div>
+    <div class="lyrics">
+      <div class="who">Lyrics shown here when stored on the song</div>
+      <p>[Marius] …line one of the lyrics…<br>[Cosette] …line two…<br>[Éponine] …line three…<br>[All] …line four…</p>
+    </div>
+    <div class="next"><span>Next: <b>Confrontation</b> (Avi R., Tom K.)</span><span>Then: <b>Anything Goes</b></span><span style="margin-left:auto">Jam ends 22:15</span></div>
+  </div>
+  <div class="tv" style="grid-template-columns:1fr; text-align:center; align-content:center">
+    <div class="seg" style="grid-column:1"><span>PERFORMANCES · act 1 of 3</span><span class="timer">00:00</span></div>
+    <div><div style="font-size:5rem">🎁</div><h1>Surprise!</h1><div style="color:#b9b3c4; font-size:1.3rem">A surprise act is about to begin</div></div>
+    <div class="next" style="grid-column:1; justify-content:center"><span>Next: <b>Pie Jesu</b> · Maya S.</span></div>
+  </div>
+</div>
+</body></html>

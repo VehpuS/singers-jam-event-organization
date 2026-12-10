@@ -51,6 +51,12 @@ Neon Free plan limits (checked 2026-12-01 on neon.com pricing and FAQ pages):
 - Cold starts after idle add latency to the first request → acceptable for this use.
 - Free-tier terms can change → re-check limits before the first event.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Sign in and join](../../mocks/add-app-foundation/sign-in.html)
+
 ## Open Questions
 
 - Who builds it: the organizer, or should Claude open the first implementation PR?

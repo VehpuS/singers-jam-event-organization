@@ -29,6 +29,13 @@ About 15 singers, tens of songs. Songs and materials outlive the event (wiki-sty
 - Wiki-style editing could be abused → edit history and admin revert (from `add-app-foundation`).
 - Stored lyrics and sheet music are copyrighted → acceptable for private, invite-only use; events and the library are never public.
 
+## Mocks
+
+Static HTML mocks of this change's key screens (open in a browser; sample data):
+
+- [Song pool and review (admin)](../../mocks/add-song-suggestions-and-part-claims/admin-song-pool.html)
+- [Song detail and part claims](../../mocks/add-song-suggestions-and-part-claims/song-detail-claims.html)
+
 ## Open Questions
 
 - None. Lyrics storage, claim visibility and claim levels were decided by the organizer on 2026-12-10.

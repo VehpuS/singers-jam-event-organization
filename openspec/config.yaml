@@ -32,6 +32,9 @@ context: |
   The app is for private, invite-only use: storing lyrics and sheet music for
   the group's preparation is acceptable.
 
+  Static HTML mocks of key screens live in openspec/mocks/<change>/ (shared
+  mock.css, gallery in index.html). Update them when a change alters a screen.
+
   Decided questions and the few still open are summarized in the repository
   README. Do not treat an open question as settled.
 

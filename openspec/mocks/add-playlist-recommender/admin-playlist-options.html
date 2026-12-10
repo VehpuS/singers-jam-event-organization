@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Playlist options (admin)</title><link rel="stylesheet" href="../mock.css">
+<style>
+ .opt { display:flex; flex-direction:column; gap:10px; }
+ .opt.chosen { outline: 2px solid var(--accent); }
+ .song { display:grid; grid-template-columns: 16px 22px 1fr auto; gap:6px; align-items:center; font-size:.88rem; padding:4px 0; border-bottom:1px solid var(--line); }
+ .slots { display:grid; grid-template-columns: repeat(6, 1fr); gap:4px; align-items:end; height:70px; }
+ .slots i { display:block; background: var(--accent); border-radius:3px 3px 0 0; }
+ .slots-l { display:grid; grid-template-columns: repeat(6, 1fr); gap:4px; font-size:.7rem; color:var(--muted); text-align:center; }
+</style></head>
+<body>
+<div class="mock-note">Mock · add-playlist-recommender · Admin, desktop · Three proposed options side by side with reports; pin, exclude and drag to reorder. <a href="../index.html">All mocks</a></div>
+<div class="stage">
+<div class="desktop">
+  <div class="topbar"><span class="title">Singer Jam · Admin</span><span class="avatar">DG</span></div>
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="event">Characters in Conflict</div>
+      <a>Setup</a><a>Attendees</a><a>Songs</a><a class="on">Playlist</a><a>Warmups</a><a>Performances</a><a>Run of show</a><a>Messages</a>
+    </nav>
+    <main class="main">
+      <div class="row between">
+        <div><h1>Playlist</h1><p class="muted small">90-minute jam · 18 accepted songs · 14 singers with claims · locks Thu 11 Feb</p></div>
+        <div class="row"><a class="btn">Re-run</a><a class="btn primary">Lock "Most covered"</a></div>
+      </div>
+      <div class="banner warn">"Take Me or Leave Me" loses Joanne at 21:15 (Maya leaves early). Move it earlier or pick another song.</div>
+      <div class="grid3">
+        <section class="card opt chosen">
+          <div class="row between"><h2>Most covered</h2><span class="chip accent">Selected</span></div>
+          <div class="small muted">16 songs · 88 min · 94% parts covered</div>
+          <div>
+            <div class="song"><span class="drag">⋮⋮</span><span>📌</span><span>One Day More</span><span class="chip ok">6/6</span></div>
+            <div class="song"><span class="drag">⋮⋮</span><span>1</span><span>What Is This Feeling?</span><span class="chip ok">3/3</span></div>
+            <div class="song"><span class="drag">⋮⋮</span><span>2</span><span>Take Me or Leave Me</span><span class="chip warn">⚠ 2/2</span></div>
+            <div class="song"><span class="drag">⋮⋮</span><span>3</span><span>Confrontation</span><span class="chip ok">2/2</span></div>
+            <div class="song"><span class="drag">⋮⋮</span><span>4</span><span>A Heart Full of Love</span><span class="chip warn">2/3</span></div>
+            <div class="song"><span></span><span></span><span class="muted">+ 11 more</span><span></span></div>
+          </div>
+          <div class="divider"></div>
+          <h3>Singer participation</h3>
+          <table>
+            <tr><td>Noa L.</td><td style="width:50%"><div class="bar"><i style="width:44%"></i></div></td><td style="white-space:nowrap">7 · 44%</td></tr>
+            <tr><td>Avi R.</td><td><div class="bar"><i style="width:38%"></i></div></td><td style="white-space:nowrap">6 · 38%</td></tr>
+            <tr><td>Maya S. <span class="chip">leaves 21:15</span></td><td><div class="bar"><i style="width:19%"></i></div></td><td style="white-space:nowrap">3 · 19%</td></tr>
+            <tr><td>Tom K.</td><td><div class="bar warn"><i style="width:6%"></i></div></td><td style="white-space:nowrap">1 · 6%</td></tr>
+          </table>
+          <h3>Singers present per 15 min</h3>
+          <div class="slots"><i style="height:100%"></i><i style="height:100%"></i><i style="height:93%"></i><i style="height:93%"></i><i style="height:79%"></i><i style="height:72%"></i></div>
+          <div class="slots-l"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span></div>
+        </section>
+        <section class="card opt">
+          <div class="row between"><h2>Most inclusive</h2><a class="btn small">Select</a></div>
+          <div class="small muted">15 songs · 87 min · 89% parts covered</div>
+          <p class="small">Every singer is in at least 2 songs. Swaps "Il core vi dono" in for Tom.</p>
+          <table>
+            <tr><th>Report</th><th>vs. selected</th></tr>
+            <tr><td>Fully covered songs</td><td>12 <span class="chip bad">−2</span></td></tr>
+            <tr><td>Lowest singer share</td><td>13% <span class="chip ok">+7</span></td></tr>
+            <tr><td>Materials complete</td><td>71% <span class="chip">−3</span></td></tr>
+          </table>
+        </section>
+        <section class="card opt">
+          <div class="row between"><h2>Best prepared</h2><a class="btn small">Select</a></div>
+          <div class="small muted">16 songs · 89 min · 90% parts covered</div>
+          <p class="small">Favors songs with sheet music and part tracks.</p>
+          <table>
+            <tr><th>Report</th><th>vs. selected</th></tr>
+            <tr><td>Fully covered songs</td><td>13 <span class="chip bad">−1</span></td></tr>
+            <tr><td>Lowest singer share</td><td>6% <span class="chip">0</span></td></tr>
+            <tr><td>Materials complete</td><td>88% <span class="chip ok">+14</span></td></tr>
+          </table>
+        </section>
+      </div>
+      <p class="small muted">📌 pinned songs stay in every option on re-run. Excluded: Happy Together.</p>
+    </main>
+  </div>
+</div>
+</div>
+</body></html>

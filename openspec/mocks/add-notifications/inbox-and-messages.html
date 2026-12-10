@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Inbox and suggested messages</title><link rel="stylesheet" href="../mock.css">
+<style>.unread { border-left: 4px solid var(--accent); }</style></head>
+<body>
+<div class="mock-note">Mock · add-notifications · Singer's inbox and push settings (phone); the organizer's suggested messages to copy into the group chat (desktop). <a href="../index.html">All mocks</a></div>
+<div class="stage">
+  <div class="phone">
+    <div class="topbar"><span class="title">Inbox</span><span class="chip accent">2 new</span></div>
+    <div class="content">
+      <div class="card stack unread"><b>🔒 The playlist is locked</b><span class="small">You're in 7 songs. See what to prepare.</span><span class="small muted">2 h ago</span></div>
+      <div class="card stack unread"><b>Your act was approved</b><span class="small">"Anything You Can Do" is in the performance set. It stays a surprise.</span><span class="small muted">Yesterday</span></div>
+      <div class="card stack"><b>"Defying Gravity" wasn't accepted</b><span class="small">"Great song, but it's a solo. Can you find one with two sides?"</span><span class="small muted">3 days ago</span></div>
+      <div class="card stack">
+        <h3>Phone notifications</h3>
+        <p class="small muted">Off unless you turn them on. On iPhone, add the app to your home screen first.</p>
+        <div class="row between small"><span>Playlist and deadlines</span><span class="chip ok">On</span></div>
+        <div class="row between small"><span>My suggestions and acts</span><span class="chip">Off</span></div>
+        <div class="row between small"><span>Messages from the organizer</span><span class="chip ok">On</span></div>
+      </div>
+    </div>
+    <div class="tabbar"><span>Event</span><span>Songs</span><span>My prep</span><span class="on">Inbox</span></div>
+  </div>
+  <div class="desktop" style="width:760px">
+    <div class="topbar"><span class="title">Singer Jam · Admin · Suggested messages</span><span class="small muted">Nothing is sent until you tap</span></div>
+    <div class="main">
+      <div class="card stack">
+        <div class="row between"><b>Suggestions close in 3 days</b><span class="chip">Ready</span></div>
+        <div class="input area">Hi singers! 🎶 Song suggestions for Characters in Conflict close on Thursday. 7 parts are still open, including Éponine in "A Heart Full of Love" and Joanne in "Take Me or Leave Me". Grab one here: singerjam.app/i/7fK2-qP9x</div>
+        <div class="row" style="justify-content:flex-end"><a class="btn small">Dismiss</a><a class="btn small">Send as push</a><a class="btn small primary">Copy for WhatsApp</a></div>
+      </div>
+      <div class="card stack">
+        <div class="row between"><b>Part still open: Bass in "One Day More"</b><span class="chip warn">Gap</span></div>
+        <div class="input area">Any basses free on the 18th? "One Day More" still needs a Bass. Rehearsal track is in the app.</div>
+        <div class="row" style="justify-content:flex-end"><a class="btn small">Dismiss</a><a class="btn small">Send as push</a><a class="btn small primary">Copy for WhatsApp</a></div>
+      </div>
+      <div class="card stack" style="opacity:.6">
+        <div class="row between"><b>Event-day logistics</b><span class="chip">Used · copied 9 Feb</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
