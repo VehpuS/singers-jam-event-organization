@@ -35,6 +35,7 @@ Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 - [Song pool and review (admin)](../../mocks/add-song-suggestions-and-part-claims/admin-song-pool.html)
 - [Song detail and part claims](../../mocks/add-song-suggestions-and-part-claims/song-detail-claims.html)
+- [Suggest a song](../../mocks/add-song-suggestions-and-part-claims/suggest-song.html)
 
 ## Open Questions
 

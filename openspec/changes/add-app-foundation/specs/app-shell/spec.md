@@ -35,6 +35,21 @@ The system SHALL keep every screen usable in both portrait and landscape orienta
 - **WHEN** a user rotates their device mid-task
 - **THEN** their scroll position, form input and current view are kept
 
+### Requirement: Accessible controls
+The system SHALL meet WCAG 2.2 AA for its screens: touch targets at least 44 by 44 CSS pixels on touch screens, text contrast at least 4.5:1, control boundaries and states at least 3:1, an accessible name for every control, and dialogs that close with Esc or the back gesture and return focus to where they were opened.
+
+#### Scenario: Tap target on a phone
+- **WHEN** a singer views any button or tappable row on a phone
+- **THEN** its tappable area is at least 44 by 44 CSS pixels
+
+#### Scenario: Closing a sheet
+- **WHEN** a singer opens the claim sheet and presses the back gesture or Esc
+- **THEN** the sheet closes without claiming and focus returns to the part they tapped
+
+#### Scenario: Reduced motion
+- **WHEN** a user's device asks for reduced motion
+- **THEN** sheets, dialogs and live item changes appear without sliding or fading animations
+
 ### Requirement: Installable app
 The system SHALL be installable to a phone home screen and desktop as a progressive web app.
 

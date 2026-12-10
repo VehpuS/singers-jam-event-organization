@@ -40,7 +40,7 @@ One organizer creates one event. Singers arrive through a shared link (likely po
 Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 - [Event setup (admin)](../../mocks/add-event-setup/admin-event-setup.html)
-- [Event home (participant)](../../mocks/add-event-setup/participant-event-home.html)
+- [Event home and your times (participant)](../../mocks/add-event-setup/participant-event-home.html)
 
 ## Open Questions
 
