@@ -31,6 +31,8 @@ Stack, chosen for being simple, free to deploy, stable and well maintained (the 
 | Hosting | Vercel (app) + Neon (data) | Free tiers cover a 15-person event |
 
 - **PWA:** the app ships a web manifest and service worker so it can be installed. Installation is required for web push on iOS (16.4+).
+- **Themes:** all colours come from semantic design tokens (background, surface, ink, muted, accent, ok/warn/bad) with a light and a dark value each. The theme follows `prefers-color-scheme` unless the user picks Light or Dark (stored per device). Status colours keep their meaning in both themes and meet WCAG AA contrast.
+- **Orientation:** layouts respond to the viewport's shape, not only its width. On phones in landscape the bottom tab bar becomes a side rail and card lists flow into two columns; single-purpose screens (sign-in, forms) split into two panes. The shared screen supports landscape (TV, projector) and portrait (rotated monitor, tablet on a stand). The manifest does not lock orientation.
 - **Permissions in server code:** every mutation checks the rule from `content-permissions` on the server; the client only hides controls.
 - **Edit history:** wiki-style entities keep a revision row per edit (who, when, previous values) so the admin can revert.
 - **Backup:** a scheduled GitHub Action runs `pg_dump` nightly and keeps the dumps as workflow artifacts or in object storage.

@@ -21,6 +21,17 @@ The system SHALL show on the facilitation screen the current segment, a timer, a
 - **WHEN** the current item is a surprise performance
 - **THEN** the screen shows "Surprise!" instead of its title and performers
 
+### Requirement: Screen theme and orientation
+The system SHALL show the facilitation screen in a dark or light theme chosen by the admin (dark by default), and SHALL lay it out for both landscape and portrait screens.
+
+#### Scenario: Bright room
+- **WHEN** the admin switches the screen to the light theme
+- **THEN** the shared screen shows dark text on a light background
+
+#### Scenario: Rotated monitor
+- **WHEN** the screen link is opened on a portrait display
+- **THEN** the song, parts and lyrics stack in one column and stay readable from across the room
+
 ### Requirement: View-only pairing link
 The system SHALL open the facilitation screen through a view-only link that needs no sign-in and allows no changes.
 

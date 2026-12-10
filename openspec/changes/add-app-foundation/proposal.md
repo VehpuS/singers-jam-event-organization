@@ -10,7 +10,7 @@ Nothing exists yet. Every later change (events, songs, playlist, live show) need
 - Google sign-in with a minimal profile (display name, email, avatar).
 - Account deletion that removes personal data but keeps shared wiki edits unattributed.
 - One permission model: shared wiki-style content vs. person-owned content, with an admin override.
-- A responsive, installable (PWA) app shell with navigation for the four modes.
+- A responsive, installable (PWA) app shell with navigation for the four modes, light and dark themes, and layouts for portrait and landscape.
 - A nightly database backup, because the free database plan keeps only 6 hours of restore history.
 
 Out of scope for v1: sign-in without Google (a possible later addition once the first version works, if it is easy), co-organizers, chapters.

@@ -23,7 +23,7 @@ The changes are listed in build order. Each folder has a `proposal.md` (why and 
 | 7 | [`add-live-show`](openspec/changes/add-live-show/) | run-of-show, live-facilitation, live-participation |
 | 8 | [`add-notifications`](openspec/changes/add-notifications/) | in-app-notifications, suggested-messages, web-push |
 
-HTML mocks of the key screens for every mode (admin, participant, shared screen, live phones) are in [`openspec/mocks/`](openspec/mocks/index.html); open `index.html` in a browser. Each change's `design.md` links its mocks.
+HTML mocks of the key screens for every mode (admin, participant, shared screen, live phones) are in [`openspec/mocks/`](openspec/mocks/index.html); open `index.html` in a browser. Every mock has Light/Dark/Auto and Portrait/Landscape switches in its top bar. Each change's `design.md` links its mocks.
 
 `openspec/specs/` is empty on purpose: specs describe what is built, and each change's specs move there when the change is implemented and archived.
 

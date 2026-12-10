@@ -33,7 +33,9 @@ context: |
   the group's preparation is acceptable.
 
   Static HTML mocks of key screens live in openspec/mocks/<change>/ (shared
-  mock.css, gallery in index.html). Update them when a change alters a screen.
+  mock.css with light/dark tokens, mock.js theme and orientation switches,
+  gallery in index.html). Every screen must work in light and dark themes and
+  in portrait and landscape. Update the mocks when a change alters a screen.
 
   Decided questions and the few still open are summarized in the repository
   README. Do not treat an open question as settled.

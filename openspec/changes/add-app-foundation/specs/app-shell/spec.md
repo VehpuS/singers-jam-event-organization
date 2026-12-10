@@ -13,6 +13,28 @@ The system SHALL be usable on phone screens and desktop screens without horizont
 - **WHEN** a singer opens any participant page on a 360px-wide phone screen
 - **THEN** all content and controls fit the width and remain usable
 
+### Requirement: Light and dark themes
+The system SHALL offer a light and a dark theme, follow the device's theme by default, and let each user override it with Light, Dark or Auto on that device.
+
+#### Scenario: Device in dark mode
+- **WHEN** a user whose phone is set to dark mode opens the app with the theme on Auto
+- **THEN** the app uses the dark theme
+
+#### Scenario: Manual override
+- **WHEN** a user picks Light while their device is in dark mode
+- **THEN** the app uses the light theme on that device until they change it
+
+### Requirement: Portrait and landscape
+The system SHALL keep every screen usable in both portrait and landscape orientation, re-laying out content when a phone is rotated rather than only stretching it.
+
+#### Scenario: Phone rotated to landscape
+- **WHEN** a singer rotates their phone to landscape on a screen with bottom navigation
+- **THEN** the navigation moves to a side rail and the content flows into the wider space without horizontal scrolling
+
+#### Scenario: Rotation keeps place
+- **WHEN** a user rotates their device mid-task
+- **THEN** their scroll position, form input and current view are kept
+
 ### Requirement: Installable app
 The system SHALL be installable to a phone home screen and desktop as a progressive web app.
 
