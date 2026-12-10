@@ -68,7 +68,7 @@ openspec show add-event-setup
 openspec validate --all --strict
 ```
 
-To add the OpenSpec slash commands for your AI coding assistant, run `openspec init --tools <tool>` (for example `claude` or `cursor`) or `openspec update`. Project context for assistants is in [`openspec/config.yaml`](openspec/config.yaml).
+The OpenSpec skills for Claude Code are committed in `.agents/skills/` (symlinked from `.claude/skills/`), together with a few workflow and design skills. [AGENTS.md](AGENTS.md) lists them and describes the implementation loop. For another assistant, run `openspec init --tools <tool>` (for example `cursor`). Project context for assistants is in [`openspec/config.yaml`](openspec/config.yaml).
 
 When a change is implemented, run `openspec archive <change>` to move its specs into `openspec/specs/`.
 
