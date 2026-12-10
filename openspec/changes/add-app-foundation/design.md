@@ -31,6 +31,7 @@ Stack, chosen for being simple, free to deploy, stable and well maintained (the 
 | Hosting | Vercel (app) + Neon (data) | Free tiers cover a 15-person event |
 
 - **PWA:** the app ships a web manifest and service worker so it can be installed. Installation is required for web push on iOS (16.4+).
+- **Mobile pattern:** each phone screen has one job and at most one primary action. A large title states where you are; content sits in grouped lists rather than stacked cards; secondary details and actions live one tap deeper (rows ending in a chevron, bottom sheets for short choices). Body text is 16px, touch targets at least 44px, and status colour is used only where something needs attention.
 - **Themes:** all colours come from semantic design tokens (background, surface, ink, muted, accent, ok/warn/bad) with a light and a dark value each. The theme follows `prefers-color-scheme` unless the user picks Light or Dark (stored per device). Status colours keep their meaning in both themes and meet WCAG AA contrast.
 - **Orientation:** layouts respond to the viewport's shape, not only its width. On phones in landscape the bottom tab bar becomes a side rail and card lists flow into two columns; single-purpose screens (sign-in, forms) split into two panes. The shared screen supports landscape (TV, projector) and portrait (rotated monitor, tablet on a stand). The manifest does not lock orientation.
 - **Permissions in server code:** every mutation checks the rule from `content-permissions` on the server; the client only hides controls.

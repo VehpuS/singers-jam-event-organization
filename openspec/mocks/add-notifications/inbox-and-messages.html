@@ -1,25 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock: Inbox and suggested messages</title><link rel="stylesheet" href="../mock.css">
-<style>.unread { border-left: 4px solid var(--accent); }</style></head>
+<style></style></head>
 <body>
 <div class="mock-note">Mock · add-notifications · Singer's inbox and push settings (phone); the organizer's suggested messages to copy into the group chat (desktop). <a href="../index.html">All mocks</a></div>
 <div class="stage">
   <div class="phone">
-    <div class="topbar"><span class="title">Inbox</span><span class="chip accent">2 new</span></div>
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="navbar"><span></span><span>Settings</span></div>
     <div class="content">
-      <div class="card stack unread"><b>🔒 The playlist is locked</b><span class="small">You're in 7 songs. See what to prepare.</span><span class="small muted">2 h ago</span></div>
-      <div class="card stack unread"><b>Your act was approved</b><span class="small">"Anything You Can Do" is in the performance set. It stays a surprise.</span><span class="small muted">Yesterday</span></div>
-      <div class="card stack"><b>"Defying Gravity" wasn't accepted</b><span class="small">"Great song, but it's a solo. Can you find one with two sides?"</span><span class="small muted">3 days ago</span></div>
-      <div class="card stack">
-        <h3>Phone notifications</h3>
-        <p class="small muted">Off unless you turn them on. On iPhone, add the app to your home screen first.</p>
-        <div class="row between small"><span>Playlist and deadlines</span><span class="chip ok">On</span></div>
-        <div class="row between small"><span>My suggestions and acts</span><span class="chip">Off</span></div>
-        <div class="row between small"><span>Messages from the organizer</span><span class="chip ok">On</span></div>
+      <div class="ltitle" style="margin-top:-8px">Inbox</div>
+      <div class="list">
+        <div class="li"><span class="dot"></span><div class="m"><div class="t">The playlist is locked</div><div class="s">You're in 7 songs. See what to prepare.</div></div><span class="trail">2h</span></div>
+        <div class="li"><span class="dot"></span><div class="m"><div class="t">Your act was approved</div><div class="s">It stays a surprise.</div></div><span class="trail">1d</span></div>
+        <div class="li"><span class="dot off"></span><div class="m"><div class="t">Defying Gravity wasn't added</div><div class="s">"It's a solo. Can you find one with two sides?"</div></div><span class="trail">3d</span></div>
       </div>
     </div>
     <div class="tabbar"><span>Event</span><span>Songs</span><span>My prep</span><span class="on">Inbox</span></div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="navbar"><span>‹ Inbox</span><span class="navtitle">Notifications</span><span style="visibility:hidden">‹ Inbox</span></div>
+    <div class="content">
+      <p class="note">Phone notifications are off unless you turn them on. On iPhone, add the app to your home screen first.</p>
+      <div class="list">
+        <div class="li"><div class="m"><div class="t">Playlist and deadlines</div></div><span class="toggle on"></span></div>
+        <div class="li"><div class="m"><div class="t">My songs and acts</div></div><span class="toggle"></span></div>
+        <div class="li"><div class="m"><div class="t">From the organizer</div></div><span class="toggle on"></span></div>
+      </div>
+    </div>
   </div>
   <div class="desktop" style="width:760px">
     <div class="topbar"><span class="title">Singer Jam · Admin · Suggested messages</span><span class="small muted">Nothing is sent until you tap</span></div>

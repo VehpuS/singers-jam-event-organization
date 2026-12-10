@@ -1,53 +1,42 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock: Admin remote and live participation</title><link rel="stylesheet" href="../mock.css">
-<style>.big { font-size: 1.6rem; font-weight: 700; } .ctl { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; } .ctl .btn { padding: 18px 0; font-size: 1.05rem; }</style></head>
+<style>.ctl { display:grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; } .ctl a { display:grid; place-items:center; height: 64px; border-radius: 16px; background: var(--surface); font-weight: 600; font-size: 17px; } .ctl a.next { background: var(--accent); color: var(--on-accent); } .timer { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }</style></head>
 <body>
-<div class="mock-note">Mock · add-live-show · During the event, phones · Left: the organizer's remote for the screen. Right: a singer's live view with check-in. <a href="../index.html">All mocks</a></div>
+<div class="mock-note">Mock · add-live-show · During the event, phones · Left: the organizer's remote for the shared screen. Right: a singer's live view. Each shows only what matters this minute. <a href="../index.html">All mocks</a></div>
 <div class="stage">
   <div class="phone">
-    <div class="topbar"><span class="title">Remote · LIVE</span><span class="chip ok">Screen connected</span></div>
+    <div class="statusbar"><span>21:12</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="navbar"><span class="navtitle">Live</span><span class="chip ok">Screen connected</span></div>
     <div class="content">
-      <div class="card stack">
-        <span class="small muted">Group jam · song 4 of 16</span>
-        <div class="big">A Heart Full of Love</div>
-        <div class="row between"><span class="small">Marius · Cosette · Éponine</span><span class="big" style="font-variant-numeric:tabular-nums">02:41</span></div>
+      <div>
+        <div class="lsub" style="margin:0">Group jam · song 4 of 16</div>
+        <div class="ltitle">A Heart Full of Love</div>
+        <div class="timer" style="margin-top:10px">02:41</div>
       </div>
-      <div class="ctl"><a class="btn">◀ Back</a><a class="btn">⏸ Pause</a><a class="btn primary">Next ▶</a></div>
-      <a class="btn block">Skip "Confrontation"</a>
-      <div class="card stack">
-        <div class="row between"><h3>In the room</h3><span class="chip">12 of 14</span></div>
-        <div class="banner warn small">Maya S. left. "Take Me or Leave Me" (song 7) has no Joanne now.</div>
-        <span class="small muted">Not arrived: Shira B. · Left: Maya S.</span>
-      </div>
-      <div class="card stack">
-        <h3>Up next</h3>
-        <span class="small">5 · Confrontation · 6 · Anything Goes · 7 · Take Me or Leave Me ⚠</span>
+      <div class="ctl"><a>Back</a><a class="next">Next</a><a>Pause</a></div>
+      <div class="list">
+        <div class="li"><div class="m"><div class="t open">Maya left</div><div class="s">Song 7 has no Joanne now</div></div><span class="chev"></span></div>
+        <div class="li"><div class="m"><div class="t">Up next</div><div class="s">Confrontation</div></div><span class="trail">Skip</span></div>
       </div>
     </div>
   </div>
   <div class="phone">
-    <div class="topbar"><span class="title">Live · Characters in Conflict</span><span class="avatar">NL</span></div>
-    <div class="content">
-      <div class="card stack hero">
-        <span class="small" style="opacity:.8">NOW · Group jam</span>
-        <div class="big">A Heart Full of Love</div>
-        <span>You're singing <b>Cosette</b></span>
-        <div class="row"><a class="btn small">Lyrics</a><a class="btn small">My part</a></div>
+    <div class="statusbar"><span>21:12</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="content" style="padding-top:16px">
+      <div class="hero-now">
+        <div class="k">Now singing</div>
+        <div class="song">A Heart Full of Love</div>
+        <div class="you">Your part: <b>Cosette</b></div>
       </div>
-      <div class="card stack">
-        <span class="small muted">NEXT</span>
-        <b>Confrontation</b>
-        <span class="small muted">You're not in this one. You're up again in 3 songs: <b>Anything Goes</b>.</span>
+      <div class="list">
+        <div class="li"><div class="m"><div class="t">Lyrics and my part</div></div><span class="chev"></span></div>
       </div>
-      <div class="card stack">
-        <h3>Tonight</h3>
-        <div class="row between small"><span>✓ Warmups</span><span>✓ Performances</span><span>● Jam 4/16</span></div>
-        <div class="bar"><i style="width:62%"></i></div>
+      <div class="list">
+        <div class="li"><div class="m"><div class="s" style="margin:0 0 2px">You're up next in</div><div class="t">2 songs · Anything Goes</div></div></div>
       </div>
-      <div class="row"><span class="chip ok">✓ I'm here</span><a class="btn" style="margin-left:auto">I'm leaving now</a></div>
-      <p class="small muted">Reconnecting… shows here if the Wi-Fi drops; the last known song stays on screen.</p>
     </div>
+    <div class="bottom"><a class="bigbtn ghost">I'm leaving now</a></div>
     <div class="tabbar"><span class="on">Live</span><span>Playlist</span><span>My prep</span><span>Inbox</span></div>
   </div>
 </div>

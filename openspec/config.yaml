@@ -35,7 +35,8 @@ context: |
   Static HTML mocks of key screens live in openspec/mocks/<change>/ (shared
   mock.css with light/dark tokens, mock.js theme and orientation switches,
   gallery in index.html). Every screen must work in light and dark themes and
-  in portrait and landscape. Update the mocks when a change alters a screen.
+  in portrait and landscape. Phone screens follow the calm mobile pattern in
+  add-app-foundation/design.md: one job per screen, details one tap deeper. Update the mocks when a change alters a screen.
 
   Decided questions and the few still open are summarized in the repository
   README. Do not treat an open question as settled.

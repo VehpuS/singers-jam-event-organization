@@ -2,40 +2,39 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock: Sign in and join</title><link rel="stylesheet" href="../mock.css"></head>
 <body>
-<div class="mock-note">Mock · add-app-foundation · Participant, phone · Opening an invite link while signed out, then the install prompt after joining. <a href="../index.html">All mocks</a></div>
+<div class="mock-note">Mock · add-app-foundation · Participant, phone · Opening an invite link while signed out, then the first screen after joining. <a href="../index.html">All mocks</a></div>
 <div class="stage">
   <div class="phone">
-    <div class="content single" style="justify-content:center; text-align:center; gap:18px">
-      <div class="stack" style="gap:14px">
-        <div style="font-size:2.4rem">🎶</div>
-        <h1>You're invited to<br>Singer Jam: Characters in Conflict</h1>
-        <p class="muted">Thu 18 Feb · 19:00–22:00 · Dana's living room</p>
-        <div class="card" style="text-align:left">
-          <p class="small muted">An evening of warmups, a few performances and a 90-minute group sing. Suggest songs, pick your parts, and prepare your harmonies ahead of time.</p>
-        </div>
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="content single" style="justify-content:space-between; padding-top:48px">
+      <div class="stack" style="gap:10px">
+        <div class="lsub" style="margin:0">You're invited to</div>
+        <div class="ltitle">Characters in Conflict</div>
+        <div class="lsub">A singer jam · Thu 18 Feb, 19:00</div>
       </div>
-      <div class="stack" style="gap:14px; justify-content:center">
-        <a class="btn primary block">Continue with Google</a>
-        <p class="small muted">We only keep your name, email and photo. Your email is visible only to the organizer.</p>
+      <div class="stack" style="gap:12px">
+        <a class="bigbtn">Continue with Google</a>
+        <p class="note" style="text-align:center">We keep only your name, email and photo.</p>
       </div>
     </div>
   </div>
   <div class="phone">
-    <div class="topbar"><span class="title">Singer Jam</span><span class="avatar">NL</span></div>
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
     <div class="content">
-      <div class="banner">You've joined <b>Characters in Conflict</b>. 🎉</div>
-      <div class="card stack">
-        <h2>Add Singer Jam to your home screen</h2>
-        <p class="small">Tap <b>Share</b> then <b>Add to Home Screen</b>. It opens like an app, and you can turn on notifications later if you want them.</p>
-        <div class="row"><a class="btn primary">Show me how</a><a class="btn">Not now</a></div>
+      <div>
+        <div class="ltitle">Welcome, Noa</div>
+        <div class="lsub">You've joined Characters in Conflict.</div>
       </div>
-      <div class="card stack">
-        <h3>Your profile</h3>
-        <div class="field"><label>Display name</label><div class="input">Noa L.</div></div>
-        <p class="small muted">This is how other singers see you.</p>
+      <div class="list">
+        <div class="li"><div class="m"><div class="t">Display name</div></div><span class="trail chev">Noa L.</span></div>
+      </div>
+      <div class="card stack" style="gap:10px; padding:18px">
+        <div class="t" style="font-weight:600">Add to your home screen</div>
+        <div class="s" style="color:var(--muted); font-size:15px">It opens like an app, and lets you turn on reminders later.</div>
+        <div class="row" style="gap:16px; margin-top:4px"><a style="font-weight:600">Show me how</a><a style="color:var(--muted)">Not now</a></div>
       </div>
     </div>
-    <div class="tabbar"><span class="on">Event</span><span>Songs</span><span>My prep</span><span>Inbox</span></div>
+    <div class="bottom"><a class="bigbtn">Go to the event</a></div>
   </div>
 </div>
 <script src="../mock.js"></script>
