@@ -29,6 +29,8 @@ Inputs are small (tens of songs, about 15 singers), so a greedy algorithm in pla
 
 **Overrides:** pin (always in), exclude (never in), drag to reorder. Pins and exclusions are stored and respected on re-run.
 
+**Claim levels:** "want to sing" and "willing to cover" claims both count toward coverage. The inclusion pass serves a singer through a song they want to sing where one exists, and falls back to a song they are willing to cover.
+
 **Tie-break** of last resort: song title, then id, for determinism.
 
 **Lock** copies the chosen option into event songs (picked → locked, with jam position). After lock, the order is fixed; the admin can still unlock explicitly before the event goes live, which notifies singers.
@@ -40,5 +42,4 @@ Inputs are small (tens of songs, about 15 singers), so a greedy algorithm in pla
 
 ## Open Questions
 
-- Should "every singer gets at least one song" (inclusion pass) come before filling by coverage, or should full coverage win even if someone sits out? The plan assumes inclusion first; asked in a doc comment, not yet answered.
-- If claims get two levels (want / willing), should "willing" claims count fully toward coverage but not toward inclusion?
+- None. The organizer confirmed on 2026-12-10 that the inclusion pass (every singer gets at least one song) comes before filling by coverage.

@@ -13,7 +13,7 @@ Nothing exists yet. Every later change (events, songs, playlist, live show) need
 - A responsive, installable (PWA) app shell with navigation for the four modes.
 - A nightly database backup, because the free database plan keeps only 6 hours of restore history.
 
-Out of scope for v1: email/password or magic-link sign-in (see Open Questions), co-organizers, chapters.
+Out of scope for v1: sign-in without Google (a possible later addition once the first version works, if it is easy), co-organizers, chapters.
 
 ## Capabilities
 
@@ -27,5 +27,5 @@ Out of scope for v1: email/password or magic-link sign-in (see Open Questions), 
 
 ## Impact
 
-- New codebase (stack proposed in design.md).
+- New codebase (stack in design.md).
 - External services: Google OAuth client, Neon project, Vercel project, GitHub Actions for the backup job.

@@ -20,7 +20,7 @@ One room, one screen, about 15 phones, about 3 hours. Venue Wi-Fi may be weak.
 - **Polling:** screen and phones fetch show state every 2 seconds (about 8 requests/second at 16 clients, trivial for the free tier). Keeps Neon awake during the event. A hosted pub/sub (Ably, Pusher) can replace it if events grow.
 - **Pairing:** the facilitation screen opens through a separate view-only token link, so the shared laptop needs no sign-in.
 - **Timer** is computed client-side from the timer start in show state, so a missed poll doesn't freeze it.
-- **Lyrics on screen** depend on the lyrics open question; without stored lyrics, the screen shows title, parts and singers only.
+- **Lyrics on screen** come from the lyrics text stored on the song; a song without stored lyrics shows title, parts and singers only.
 
 ## Risks / Trade-offs
 
@@ -29,4 +29,4 @@ One room, one screen, about 15 phones, about 3 hours. Venue Wi-Fi may be weak.
 
 ## Open Questions
 
-- Lyrics on the shared screen (see `add-song-suggestions-and-part-claims`).
+- None specific to this change.

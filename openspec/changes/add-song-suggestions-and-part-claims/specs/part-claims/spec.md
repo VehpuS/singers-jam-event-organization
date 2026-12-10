@@ -31,6 +31,13 @@ The system SHALL let attendees withdraw their own claims until the event is lock
 - **WHEN** an attendee withdraws a claim before the lock
 - **THEN** the claim is removed and coverage updates
 
+### Requirement: Claims visible to attendees
+The system SHALL show every attendee who claimed each part and at which level.
+
+#### Scenario: See other claims
+- **WHEN** an attendee opens an accepted song
+- **THEN** they see each part's claimants with "want to sing" or "willing to cover"
+
 ### Requirement: Coverage visible
 The system SHALL show, for each event song, which required parts have at least one claimant and which are still open.
 

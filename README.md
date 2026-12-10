@@ -10,7 +10,7 @@ Planning. There is no application code yet. The plan lives in [`openspec/`](open
 
 ## Plan at a glance
 
-The changes are listed in build order. Each folder has a `proposal.md` (why and what), `design.md` (how, plus open questions), `tasks.md` (implementation checklist) and `specs/` (requirements and scenarios).
+The changes are listed in build order. Each folder has a `proposal.md` (why and what), `design.md` (how, plus any open questions), `tasks.md` (implementation checklist) and `specs/` (requirements and scenarios).
 
 | # | Change | Capabilities |
 | --- | --- | --- |
@@ -25,27 +25,35 @@ The changes are listed in build order. Each folder has a `proposal.md` (why and 
 
 `openspec/specs/` is empty on purpose: specs describe what is built, and each change's specs move there when the change is implemented and archived.
 
-**Not in v1:** co-organizers, chapters, importing from past events, after-event feedback, in-app sheet music rendering, email of any kind. Phase 2 (running it again) adds event cloning, imports from past events, co-organizers and feedback. Phase 3 (more people and chapters) adds chapters, 50+ singer events with a proper optimizer, an in-app MusicXML viewer and calendar export.
+**Not in v1:** sign-in without Google, co-organizers, chapters, importing from past events, after-event feedback, in-app sheet music rendering, email of any kind. Phase 2 (running it again) adds event cloning, imports from past events, co-organizers and feedback. Phase 3 (more people and chapters) adds chapters, 50+ singer events with a proper optimizer, an in-app MusicXML viewer and calendar export.
 
-## Proposed stack
+## Stack
 
-Not yet confirmed, except the choice of Neon over Supabase (Supabase free projects pause when idle, and jams are weeks apart): TypeScript, Next.js (App Router), Tailwind CSS + shadcn/ui, Neon Postgres (Free plan) + Drizzle ORM, Auth.js with Google sign-in, Neon Object Storage, Web Push (VAPID), installable PWA, hosted on Vercel. Details and free-tier limits are in [`add-app-foundation/design.md`](openspec/changes/add-app-foundation/design.md).
+The priority is to keep things simple, free to deploy, and built on stable, well-maintained tools. Neon replaced Supabase because Supabase free projects pause when idle, and jams are weeks apart.
+
+TypeScript, Next.js (App Router), Tailwind CSS + shadcn/ui, Neon Postgres (Free plan) + Drizzle ORM, Auth.js with Google sign-in, Neon Object Storage, Web Push (VAPID), installable PWA, hosted on Vercel. Details and free-tier limits are in [`add-app-foundation/design.md`](openspec/changes/add-app-foundation/design.md).
+
+## Decisions
+
+Settled by the organizer on 2026-12-10:
+
+| Question | Decision | Where |
+| --- | --- | --- |
+| Should every singer get at least one song before filling by part coverage? | Yes, inclusion first | add-playlist-recommender |
+| How are lyrics handled? | Stored as text on the song and shown on screen; the app is private, invite-only use | add-song-suggestions-and-part-claims, add-live-show |
+| Can all singers see who claimed which part? | Yes | add-song-suggestions-and-part-claims |
+| Do claims have "want to sing" and "willing to cover" levels? | Yes | add-song-suggestions-and-part-claims |
+| Sign-in without a Google account? | Not in v1; add later, after a first working version, if it is easy | add-app-foundation |
+| Stack | As above: simple, free, stable | add-app-foundation |
+| License | MIT, revisit only if a dependency requires it | LICENSE |
 
 ## Open questions
 
-These are undecided. The specs follow the plan's current assumption where one is noted.
-
-| Question | Current assumption | Where |
-| --- | --- | --- |
-| When is the first jam? | None; deadlines count back from it | add-event-setup |
-| Should every singer get at least one song before filling by part coverage? | Yes, inclusion first | add-playlist-recommender |
-| Does every invitee have a Google account, or is a magic-link fallback needed? | Google only | add-app-foundation |
-| Store lyrics privately per event, or only link to lyrics sites? | Links only | add-song-suggestions-and-part-claims |
-| Can all singers see who claimed which part? | Yes | add-song-suggestions-and-part-claims |
-| Should claims have "want to sing" and "willing to cover" levels? | Yes | add-song-suggestions-and-part-claims |
-| Is web push in v1 or v1.1? | Stretch goal for v1 | add-notifications |
-| Is the proposed stack confirmed? | Proposed | add-app-foundation |
-| Who builds v1? | Undecided | add-app-foundation |
+| Question | Where |
+| --- | --- |
+| When is the first jam? Deadlines and the build timeline count back from it. | add-event-setup |
+| Who builds v1? | add-app-foundation |
+| Is web push in v1 or v1.1? The plan has it as a stretch goal. | add-notifications |
 
 ## Working with OpenSpec
 

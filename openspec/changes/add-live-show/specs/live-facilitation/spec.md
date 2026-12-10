@@ -7,11 +7,15 @@ Shows the run of show on a shared screen in the room and lets the organizer driv
 ## ADDED Requirements
 
 ### Requirement: Shared screen view
-The system SHALL show on the facilitation screen the current segment, a timer, and what is next; for jam songs the title and who sings each part; for performances the performers or "Surprise!".
+The system SHALL show on the facilitation screen the current segment, a timer, and what is next; for jam songs the title, who sings each part and the lyrics when stored; for performances the performers or "Surprise!".
 
 #### Scenario: Jam song on screen
 - **WHEN** the current item is a jam song
 - **THEN** the screen shows its title, each part with its singers, and the next item
+
+#### Scenario: Lyrics on screen
+- **WHEN** the current jam song has stored lyrics
+- **THEN** the screen shows the lyrics alongside the parts
 
 #### Scenario: Surprise act on screen
 - **WHEN** the current item is a surprise performance

@@ -23,14 +23,17 @@ context: |
   messages. The app never sends email and never sends a message without the
   admin's tap.
 
-  Proposed stack (from the plan; not yet confirmed by the organizer except the
-  switch to Neon): TypeScript, Next.js App Router, Tailwind CSS + shadcn/ui,
-  Neon Postgres (Free plan) + Drizzle ORM, Auth.js (Google), Neon Object
-  Storage, Web Push (VAPID), Vercel hosting. Must run on free tiers.
+  Stack principle (organizer, 2026-12-10): keep it simple, free to deploy, and
+  built on stable, well-maintained tools. Stack: TypeScript, Next.js App
+  Router, Tailwind CSS + shadcn/ui, Neon Postgres (Free plan) + Drizzle ORM,
+  Auth.js (Google), Neon Object Storage, Web Push (VAPID), Vercel hosting.
+  Prefer adding no new service or dependency when an existing one will do.
 
-  Decisions still open are listed under "Open Questions" in each change's
-  design.md and summarized in the repository README. Do not treat them as
-  settled.
+  The app is for private, invite-only use: storing lyrics and sheet music for
+  the group's preparation is acceptable.
+
+  Decided questions and the few still open are summarized in the repository
+  README. Do not treat an open question as settled.
 
 rules:
   proposal:

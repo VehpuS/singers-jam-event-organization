@@ -21,11 +21,15 @@ The system SHALL let users define a song's parts, each with a name, a kind (voic
 - **THEN** the song lists all three parts with their kinds
 
 ### Requirement: Materials
-The system SHALL let users attach materials to a song or to one of its parts, as links (streaming or audio, lyrics, video, rehearsal track) or as uploaded files (PDF sheet music, MusicXML, MIDI).
+The system SHALL let users attach materials to a song or to one of its parts, as links (streaming or audio, lyrics, video, rehearsal track), as pasted lyrics text, or as uploaded files (PDF sheet music, MusicXML, MIDI).
 
 #### Scenario: Rehearsal track for a part
 - **WHEN** a singer adds a rehearsal-track link to the Alto part
 - **THEN** it is shown under that part with who added it
+
+#### Scenario: Paste lyrics
+- **WHEN** a singer pastes a song's lyrics as text
+- **THEN** the lyrics are saved on the song and count toward its lyrics check
 
 #### Scenario: Disallowed upload
 - **WHEN** a user uploads an audio file

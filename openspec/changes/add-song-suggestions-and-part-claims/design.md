@@ -21,15 +21,14 @@ About 15 singers, tens of songs. Songs and materials outlive the event (wiki-sty
 - **Event song statuses:** suggested → accepted or rejected (with feedback text); after the recommender runs, accepted songs can become picked, and at lock picked songs become locked.
 - **Admin seeds** are created directly as accepted.
 - **Uploads**: PDF, MusicXML (.xml, .musicxml, .mxl) and MIDI only, capped at 10 MB each.
-- **Lyrics**: v1 stores lyrics as a link unless the open question below decides otherwise.
+- **Lyrics** are stored as plain text on the song (pasted by anyone, wiki-style) so the shared screen and phones can show them. A lyrics link also counts. The app is private and invite-only, so no extra copyright handling is needed.
+- **Claim levels:** "want to sing" and "willing to cover". Claims and their levels are visible to every attendee so people can fill gaps.
 
 ## Risks / Trade-offs
 
 - Wiki-style editing could be abused → edit history and admin revert (from `add-app-foundation`).
-- Copyright on stored lyrics and sheet music → keep events invite-only and decide the lyrics question before building.
+- Stored lyrics and sheet music are copyrighted → acceptable for private, invite-only use; events and the library are never public.
 
 ## Open Questions
 
-- Lyrics on the shared screen: store pasted lyrics privately per event (copyright-safer), or only link out to lyrics sites?
-- Can all singers see who claimed which part? The plan assumes yes, since it helps people fill gaps.
-- Should a claim have two levels, "want to sing" and "willing to cover"? The data model has room for it; the specs below assume yes.
+- None. Lyrics storage, claim visibility and claim levels were decided by the organizer on 2026-12-10.
