@@ -31,6 +31,12 @@ One room, one screen, about 15 phones, about 3 hours. Venue Wi-Fi may be weak.
 - Weak venue Wi-Fi → phones show the last known state with a "reconnecting" badge; the screen laptop can use a wired or hotspot connection.
 - Polling adds load if events grow → swap to pub/sub later.
 
+## States
+
+- Empty: a segment with no items shows "Nothing planned" on the screen rather than a blank.
+- Loading and offline: phones show the last known state with "Reconnecting…" and queue check-ins; the screen shows a small "Reconnecting" badge and keeps its timer running.
+- Motion: the screen cross-fades between items (about 200 ms) and phones slide sheets up; both are skipped under `prefers-reduced-motion`.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):

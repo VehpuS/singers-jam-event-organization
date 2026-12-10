@@ -35,6 +35,11 @@ One organizer creates one event. Singers arrive through a shared link (likely po
 - A leaked invite link lets strangers join → admin can regenerate the link and remove attendees.
 - Lazy status changes mean a page open across the deadline may show stale state until refresh → acceptable at this scale.
 
+## States
+
+- Empty: no RSVPs yet shows the invite link with Copy. An attendee with no times shows "Whole evening".
+- Error: Publish is blocked, with the reason inline, while required fields (date, time, title) are empty.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):

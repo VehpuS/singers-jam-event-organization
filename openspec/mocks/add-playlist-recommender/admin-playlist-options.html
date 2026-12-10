@@ -6,7 +6,11 @@
  .opt.chosen { outline: 2px solid var(--accent); }
  .song { display:grid; grid-template-columns: 16px 22px 1fr auto; gap:6px; align-items:center; font-size:.88rem; padding:4px 0; border-bottom:1px solid var(--line); }
  .slots { display:grid; grid-template-columns: repeat(6, 1fr); gap:4px; align-items:end; height:70px; }
- .slots i { display:block; background: var(--accent); border-radius:3px 3px 0 0; }
+ .slots i { display:block; position:relative; background: var(--accent); border-radius:3px 3px 0 0; }
+ .slots i b { position:absolute; top:-1.3em; left:0; right:0; text-align:center; font-size:.72rem; font-weight:600; color: var(--ink); font-style: normal; }
+ .slots { margin-top: 14px; }
+ .diff { font-size:.85rem; display:grid; gap:4px; }
+ .diff .plus { color: var(--ok); } .diff .minus { color: var(--bad); }
  .slots-l { display:grid; grid-template-columns: repeat(6, 1fr); gap:4px; font-size:.7rem; color:var(--muted); text-align:center; }
 </style></head>
 <body>
@@ -45,14 +49,15 @@
             <tr><td>Maya S. <span class="chip">leaves 21:15</span></td><td><div class="bar"><i style="width:19%"></i></div></td><td style="white-space:nowrap">3 · 19%</td></tr>
             <tr><td>Tom K.</td><td><div class="bar warn"><i style="width:6%"></i></div></td><td style="white-space:nowrap">1 · 6%</td></tr>
           </table>
-          <h3>Singers present per 15 min</h3>
-          <div class="slots"><i style="height:100%"></i><i style="height:100%"></i><i style="height:93%"></i><i style="height:93%"></i><i style="height:79%"></i><i style="height:72%"></i></div>
-          <div class="slots-l"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span></div>
+          <h3>Singers present during the jam</h3>
+          <div class="slots" role="img" aria-label="Singers present by minute of the jam: 14, 14, 13, 13, 11, 10"><i style="height:100%"><b>14</b></i><i style="height:100%"><b>14</b></i><i style="height:93%"><b>13</b></i><i style="height:93%"><b>13</b></i><i style="height:79%"><b>11</b></i><i style="height:72%"><b>10</b></i></div>
+          <div class="slots-l"><span>20:45</span><span>21:00</span><span>21:15</span><span>21:30</span><span>21:45</span><span>22:00</span></div>
         </section>
         <section class="card opt">
           <div class="row between"><h2>Most inclusive</h2><a class="btn small">Select</a></div>
           <div class="small muted">15 songs · 87 min · 89% parts covered</div>
-          <p class="small">Every singer is in at least 2 songs. Swaps "Il core vi dono" in for Tom.</p>
+          <p class="small">Every singer is in at least 2 songs.</p>
+          <div class="diff"><span class="small muted">Changes vs. selected</span><span><span class="plus">+</span> Il core vi dono (gives Tom a second song)</span><span><span class="minus">−</span> Confrontation</span><span><span class="minus">−</span> Seasons of Love</span></div>
           <table>
             <tr><th>Report</th><th>vs. selected</th></tr>
             <tr><td>Fully covered songs</td><td>12 <span class="chip bad">−2</span></td></tr>
@@ -64,6 +69,7 @@
           <div class="row between"><h2>Best prepared</h2><a class="btn small">Select</a></div>
           <div class="small muted">16 songs · 89 min · 90% parts covered</div>
           <p class="small">Favors songs with sheet music and part tracks.</p>
+          <div class="diff"><span class="small muted">Changes vs. selected</span><span><span class="plus">+</span> For the First Time in Forever (full tracks)</span><span><span class="minus">−</span> A Heart Full of Love (no sheet music)</span></div>
           <table>
             <tr><th>Report</th><th>vs. selected</th></tr>
             <tr><td>Fully covered songs</td><td>13 <span class="chip bad">−1</span></td></tr>

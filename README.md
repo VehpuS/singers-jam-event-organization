@@ -56,6 +56,7 @@ Settled by the organizer on 2026-12-10:
 | When is the first jam? Deadlines and the build timeline count back from it. | add-event-setup |
 | Who builds v1? | add-app-foundation |
 | Is web push in v1 or v1.1? The plan has it as a stretch goal. | add-notifications |
+| Will the organizer use admin screens on a phone? (Default: yes, tables stack into cards.) | add-app-foundation |
 
 ## Working with OpenSpec
 

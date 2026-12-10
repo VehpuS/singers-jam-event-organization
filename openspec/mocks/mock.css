@@ -50,8 +50,10 @@ p { margin: 0 0 .6rem; }
 .phone { flex: none; width: 390px; min-height: 780px; background: var(--bg); border: 10px solid var(--frame); border-radius: 40px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px var(--shadow); }
 .phone .content { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .tabbar { display: flex; border-top: 1px solid var(--line); background: var(--surface); }
-.tabbar span { flex: 1; text-align: center; padding: 10px 0 14px; font-size: .75rem; color: var(--muted); }
-.tabbar span.on { color: var(--accent); font-weight: 600; }
+.tabbar > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; padding: 8px 0 12px; font-size: .75rem; color: var(--muted); min-height: 44px; }
+.tabbar svg { width: 22px; height: 22px; }
+.tabbar .livedot { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); display: inline-block; margin-left: 4px; vertical-align: 1px; }
+.tabbar > span.on { color: var(--accent); font-weight: 600; }
 
 /* Desktop frame */
 .desktop { width: 1200px; flex: none; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow); }
@@ -116,7 +118,7 @@ th { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: u
 .phone.landscape > .content > .ctl { display: grid; }
 .phone.landscape > .content > .section-label { margin: 0 4px 6px; break-after: avoid; }
 .phone.landscape > .tabbar { position: absolute; left: 0; top: 0; bottom: 0; width: 76px; flex-direction: column; justify-content: center; border-top: 0; border-right: 1px solid var(--line); }
-.phone.landscape > .tabbar span { flex: 0; padding: 14px 0; }
+.phone.landscape > .tabbar > span { flex: 0; padding: 14px 0; }
 /* Screens whose single focus should stay one column in landscape (e.g. sign-in) */
 .phone.landscape > .content.single { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; align-content: center; }
 .phone.landscape > .content.single > * { margin: 0; flex: 1 1 300px; }
@@ -158,7 +160,7 @@ th { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: u
 .note { font-size: 14px; color: var(--muted); padding: 0 4px; }
 .toggle { width: 50px; height: 30px; border-radius: 15px; background: var(--neutral-soft); box-shadow: inset 0 0 0 2px var(--field-line); position: relative; flex: none; }
 .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
-.toggle.on { background: var(--ok); box-shadow: none; }
+.toggle.on { background: var(--accent); box-shadow: none; }
 .toggle.on::after { left: 23px; }
 .phone.landscape .ltitle { font-size: 24px; }
 .phone.landscape > .content.sheetwrap { display: flex; columns: auto; align-items: center; justify-content: center; padding: 16px; min-height: 320px; flex: 1; }
@@ -171,3 +173,21 @@ th { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: u
 /* Sheets are native modal <dialog> elements in the app: Esc and the back gesture close them. */
 .sheet-cancel { display: block; text-align: center; min-height: 44px; line-height: 44px; color: var(--accent); font-weight: 600; }
 .badge-warn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 13px; font-weight: 600; }
+
+/* Google's standard sign-in button (branding guidelines): white with the four-colour G in light, near-black in dark. */
+.gbtn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px; border-radius: 14px; background: #fff; color: #1f1f1f; border: 1px solid #747775; font-family: Roboto, system-ui, sans-serif; font-weight: 500; font-size: 16px; }
+:root[data-theme="dark"] .gbtn { background: #131314; color: #e3e3e3; border-color: #8e918f; }
+/* Motion: sheets and dialogs slide up; the live screen cross-fades between items. Both are skipped when the device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-anim { animation: sheet-up .25s ease-out; }
+  @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+}
+/* Empty, loading and error states */
+.empty { text-align: center; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty .ico { font-size: 34px; line-height: 1; opacity: .8; }
+.empty .t { font-size: 18px; font-weight: 600; }
+.empty .s { color: var(--muted); font-size: 15px; max-width: 280px; }
+.skel { background: linear-gradient(90deg, var(--neutral-soft), var(--line), var(--neutral-soft)); border-radius: 6px; height: 12px; }
+@media (prefers-reduced-motion: no-preference) { .skel { background-size: 200% 100%; animation: skel 1.4s linear infinite; } @keyframes skel { to { background-position: -200% 0; } } }
+.errbox { background: var(--bad-soft); border: 1px solid var(--bad-line); border-radius: 12px; padding: 14px; color: var(--ink); }
+.errbox b { color: var(--bad); }

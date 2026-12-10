@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Empty, loading and error states</title><link rel="stylesheet" href="../mock.css"></head>
+<body>
+<div class="mock-note">Mock · add-app-foundation · Shared patterns for empty, loading and error states, shown on four participant screens and one admin card. Every empty state says why it is empty and offers the next step; loading keeps the layout still; errors say what happened and how to recover. <a href="../index.html">All mocks</a></div>
+<div class="stage">
+  <div class="phone">
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="navbar"><span></span><span>Suggest</span></div>
+    <div class="content">
+      <div class="ltitle">Songs</div>
+      <div class="empty">
+        <div class="ico" aria-hidden="true">🎼</div>
+        <div class="t">No songs yet</div>
+        <div class="s">Dana is still picking the first songs for "Characters in conflict". You can suggest one now.</div>
+      </div>
+    </div>
+    <div class="bottom"><a class="bigbtn">Suggest a song</a></div>
+    <div class="tabbar"><span>Event</span><span class="on">Songs</span><span>My prep</span><span>Inbox</span></div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="content">
+      <div class="ltitle">My prep</div>
+      <div class="empty">
+        <div class="ico" aria-hidden="true">🗓️</div>
+        <div class="t">The playlist locks Thu 11 Feb</div>
+        <div class="s">Your songs and parts appear here then. Until then, claim parts so the playlist includes you.</div>
+      </div>
+      <div class="list">
+        <div class="li"><div class="m"><div class="t">Claim a part</div><div class="s">You have 2 claims so far</div></div><span class="chev"></span></div>
+      </div>
+    </div>
+    <div class="tabbar"><span>Event</span><span>Songs</span><span class="on">My prep</span><span>Inbox</span></div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="content" aria-busy="true">
+      <div class="ltitle">Songs</div>
+      <div class="list" aria-label="Loading songs">
+        <div class="li"><div class="m stack" style="gap:8px"><div class="skel" style="width:60%"></div><div class="skel" style="width:35%; height:10px"></div></div></div>
+        <div class="li"><div class="m stack" style="gap:8px"><div class="skel" style="width:70%"></div><div class="skel" style="width:30%; height:10px"></div></div></div>
+        <div class="li"><div class="m stack" style="gap:8px"><div class="skel" style="width:50%"></div><div class="skel" style="width:40%; height:10px"></div></div></div>
+      </div>
+      <p class="note">Loading keeps rows the same height as real rows, so nothing jumps when they arrive. Shown only after 300 ms.</p>
+      <div class="errbox" role="alert"><b>Couldn't save your claim.</b><br><span style="font-size:15px">You seem to be offline. We'll try again when you're back.</span>
+        <div class="row" style="margin-top:8px; gap:6px"><a class="tbtn">Try now</a></div></div>
+    </div>
+    <div class="tabbar"><span>Event</span><span class="on">Songs</span><span>My prep</span><span>Inbox</span></div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>18:20</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="content">
+      <div class="empty" style="margin-top:60px">
+        <div class="ico" aria-hidden="true">🔗</div>
+        <div class="t">This invite link no longer works</div>
+        <div class="s">The organizer made a new link. Ask them for the latest one, or sign in if you've already joined.</div>
+      </div>
+    </div>
+    <div class="bottom"><a class="gbtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></a></div>
+  </div>
+  <div class="desktop" style="width:560px">
+    <div class="topbar"><span class="title">Singer Jam · Admin · Playlist</span></div>
+    <div class="main">
+      <div class="card stack" aria-busy="true">
+        <b>Building 3 playlist options…</b>
+        <span class="small muted">Checking 18 songs against 14 singers' claims and times. This takes a few seconds.</span>
+        <div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:82%"></div>
+      </div>
+      <div class="errbox"><b>Couldn't build the options.</b> Nothing was changed, and your pins and exclusions are kept. <a class="tbtn" style="min-height:auto;padding:0">Try again</a></div>
+    </div>
+  </div>
+</div>
+<script src="../mock.js"></script>
+</body></html>
