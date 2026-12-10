@@ -1,0 +1,50 @@
+schema: spec-driven
+
+# Project context: constraints an agent cannot infer from the code.
+context: |
+  Product: a web app for organizing "singer jams": evenings where singers of all
+  levels do group warmups and exercises, watch a few performances, and sing a
+  pre-planned playlist together so everyone can prepare harmonies.
+  Source plan: "Singer Jam App: Product Plan" (Claude Doc, Nov-Dec 2026).
+
+  v1 target: one in-house event of about 15 singers (choir and Broadway
+  singalong friends). Prefer the simplest design that serves that event; do not
+  build for many events, chapters or large crowds until a later change asks.
+
+  Users and modes: one responsive web app (desktop + mobile), installable as a
+  PWA, with four modes: admin, participant pre-event, live facilitation (shared
+  screen), live participation (phones).
+
+  Identity and privacy: Google sign-in only; store only display name, email and
+  avatar. Songs, parts, materials and library exercises are shared wiki-style;
+  led exercises and performance applications belong to the person who made them.
+
+  Notifications: in-app inbox, opt-in web push, and admin-reviewed suggested
+  messages. The app never sends email and never sends a message without the
+  admin's tap.
+
+  Stack principle (organizer, 2026-12-10): keep it simple, free to deploy, and
+  built on stable, well-maintained tools. Stack: TypeScript, Next.js App
+  Router, Tailwind CSS + shadcn/ui, Neon Postgres (Free plan) + Drizzle ORM,
+  Auth.js (Google), Neon Object Storage, Web Push (VAPID), Vercel hosting.
+  Prefer adding no new service or dependency when an existing one will do.
+
+  The app is for private, invite-only use: storing lyrics and sheet music for
+  the group's preparation is acceptable.
+
+  Static HTML mocks of key screens live in openspec/mocks/<change>/ (shared
+  mock.css with light/dark tokens, mock.js theme and orientation switches,
+  gallery in index.html). Every screen must work in light and dark themes and
+  in portrait and landscape. Phone screens follow the calm mobile pattern in
+  add-app-foundation/design.md: one job per screen, details one tap deeper. Update the mocks when a change alters a screen.
+
+  Decided questions and the few still open are summarized in the repository
+  README. Do not treat an open question as settled.
+
+rules:
+  proposal:
+    - State what is out of scope for v1 when it is tempting to include it
+  design:
+    - End with an "Open Questions" section listing anything the organizer has not confirmed
+  specs:
+    - Describe behavior only; keep stack and library choices in design.md

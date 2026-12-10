@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Facilitation screen (TV)</title><link rel="stylesheet" href="../mock.css">
+<style>
+ .tv { flex: none; width: 1280px; aspect-ratio: 16/9; background: var(--tv-bg); color: var(--tv-ink); border-radius: 10px; padding: 36px 44px; display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr auto; gap: 20px 40px; box-shadow: 0 10px 30px var(--shadow); border: 1px solid var(--tv-line); }
+ .tv .seg { grid-column: 1 / -1; display:flex; justify-content: space-between; align-items: center; color: var(--tv-muted); font-size: 1.1rem; }
+ .tv .timer { font-size: 2.4rem; font-weight: 700; color: var(--tv-strong); font-variant-numeric: tabular-nums; }
+ .tv h1 { font-size: 3.2rem; color: var(--tv-strong); }
+ .tv .sub { color: var(--tv-muted); }
+ .tv .parts { display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 1.35rem; margin-top: 18px; }
+ .tv .parts b { color: var(--tv-accent); display:block; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+ .tv .open { color: var(--tv-alert); }
+ .tv .lyrics { background: var(--tv-panel); border-radius: 12px; padding: 20px 24px; font-size: 1.35rem; line-height: 1.6; overflow: hidden; }
+ .tv .lyrics .who { color: var(--tv-accent); font-size: .95rem; }
+ .tv .next { grid-column: 1 / -1; display:flex; flex-wrap: wrap; gap: 8px 28px; color: var(--tv-muted); font-size: 1.1rem; border-top: 1px solid var(--tv-line); padding-top: 14px; }
+ .tv .next b { color: var(--tv-strong); }
+ .tv.solo { grid-template-columns: 1fr; text-align: center; align-content: center; }
+ .tv.solo .next { justify-content: center; }
+ .tv .gift { font-size: 5rem; }
+ /* Portrait screen (rotated monitor or tablet on a stand): one column, lyrics below,
+    larger type for the song title, "Then" line drops to keep the footer short. */
+ .tv.portrait { width: 560px; aspect-ratio: 9/16; grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; padding: 32px 30px; }
+ .tv.portrait h1 { font-size: 2.6rem; }
+ .tv.portrait .parts { grid-template-columns: 1fr 1fr; font-size: 1.2rem; }
+ .tv.portrait .lyrics { font-size: 1.25rem; }
+ .tv.portrait .next .then, .tv.portrait .next .ends { display: none; }
+ .tv.portrait.solo { grid-template-rows: auto 1fr auto; }
+</style></head>
+<body>
+<div class="mock-note">Mock · add-live-show · Live facilitation on a TV, projector or rotated monitor · Opened through the view-only screen link; no controls. Dark suits projectors, light suits bright rooms. <a href="../index.html">All mocks</a></div>
+<div class="stage">
+  <div class="tv">
+    <div class="seg"><span>GROUP JAM · song 4 of 16</span><span class="timer">02:41</span></div>
+    <div>
+      <div class="sub">Les Misérables</div>
+      <h1>A Heart Full of Love</h1>
+      <div class="parts">
+        <div><b>Marius</b>Avi R.</div>
+        <div><b>Cosette</b>Noa L., Maya S.</div>
+        <div><b>Éponine</b><span class="open">Open: anyone can jump in</span></div>
+      </div>
+    </div>
+    <div class="lyrics">
+      <div class="who">Lyrics shown here when stored on the song</div>
+      <p>[Marius] …line one of the lyrics…<br>[Cosette] …line two…<br>[Éponine] …line three…<br>[All] …line four…</p>
+    </div>
+    <div class="next"><span>Next: <b>Confrontation</b> (Avi R., Tom K.)</span><span class="then">Then: <b>Anything Goes</b></span><span class="ends" style="margin-left:auto">Jam ends 22:15</span></div>
+  </div>
+  <div class="tv solo">
+    <div class="seg"><span>PERFORMANCES · act 1 of 3</span><span class="timer">00:00</span></div>
+    <div><div class="gift">🎁</div><h1>Surprise!</h1><div class="sub" style="font-size:1.3rem">A surprise act is about to begin</div></div>
+    <div class="next"><span>Next: <b>Pie Jesu</b> · Maya S.</span></div>
+  </div>
+</div>
+<script src="../mock.js"></script>
+</body></html>
