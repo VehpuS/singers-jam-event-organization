@@ -1,0 +1,8 @@
+openspec/
+drizzle/
+.next/
+node_modules/
+package-lock.json
+public/icons/
+README.md
+LICENSE
