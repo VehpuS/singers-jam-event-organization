@@ -29,12 +29,19 @@ About 15 singers, tens of songs. Songs and materials outlive the event (wiki-sty
 - Wiki-style editing could be abused → edit history and admin revert (from `add-app-foundation`).
 - Stored lyrics and sheet music are copyrighted → acceptable for private, invite-only use; events and the library are never public.
 
+## States
+
+- Empty: no songs yet (with Suggest a song), no open parts ("Every part has a singer"), nothing waiting for review.
+- Loading: library matches appear as you type, and the list keeps its height.
+- Error: a claim or suggestion that fails to save stays on screen with Try again. Suggestions after the deadline explain that suggestions are closed.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 - [Song pool and review (admin)](../../mocks/add-song-suggestions-and-part-claims/admin-song-pool.html)
 - [Song detail and part claims](../../mocks/add-song-suggestions-and-part-claims/song-detail-claims.html)
+- [Suggest a song](../../mocks/add-song-suggestions-and-part-claims/suggest-song.html)
 
 ## Open Questions
 

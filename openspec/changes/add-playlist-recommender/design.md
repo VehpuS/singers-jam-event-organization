@@ -40,6 +40,12 @@ Inputs are small (tens of songs, about 15 singers), so a greedy algorithm in pla
 - Greedy picks can miss a better combination → admin overrides and three options cover that at this scale.
 - Singers who claim only rare songs may still be left out if those songs can't be covered → the participation report makes this visible.
 
+## States
+
+- Empty: before the lock, My prep shows the lock date and a link to claim parts.
+- Loading: "Building 3 playlist options…" with skeleton cards, typically a few seconds.
+- Error: if the run fails, nothing changes, and pins and exclusions are kept.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):

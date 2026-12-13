@@ -44,6 +44,8 @@
   - Tokens from `openspec/mocks/mock.css` in `src/app/globals.css`; `next-themes` stores the choice in the browser; picker on the profile page.
 - [x] 4.5 Portrait and landscape layouts (side rail and two-column flow on landscape phones); no orientation lock in the manifest
   - `landscape-phone` Tailwind variant (landscape, at most 540px tall, under 1024px wide); `PageStack` flows sections into two columns there. Layout changes are CSS only, so rotating keeps scroll position and form input.
+- [ ] 4.6 Accessibility baseline: `field-line` token, 44px touch targets, native `<dialog>` sheets with Cancel, reduced motion; check each screen with an automated accessibility scan
+- [ ] 4.7 Shared empty, loading (skeleton) and error components per the states mock; admin tables stack into cards on narrow containers
 
 ## 5. Operations
 
@@ -52,7 +54,7 @@
 
 ## Follow-ups
 
-- [ ] Merge the Next.js agent rules block into `AGENTS.md` once PR #2 lands (`next.config.ts` sets `agentRules: false` until then so `next dev` doesn't create a competing `AGENTS.md`).
+- [ ] Merge the Next.js agent rules block into `AGENTS.md` now that PR #2 has landed (`next.config.ts` sets `agentRules: false` until then so `next dev` doesn't create a competing `AGENTS.md`).
 - [ ] Confirm Vercel preview deployments use their own Neon branch: `vercel-build` runs migrations on every deploy, previews included.
 - [ ] "Add to your home screen" hint from the sign-in mock's welcome screen: belongs with joining by invite link in add-event-setup.
 - [ ] Replace the placeholder app icon with final artwork.

@@ -24,6 +24,11 @@ The warmup segment is a short ordered list of exercises, each with an intended d
 
 - Wiki edits to an exercise change it for every event that uses it → acceptable in v1 (one event); revisit with Phase 2 import.
 
+## States
+
+- Empty: a new event has no exercises ("Add from the library"); an empty search suggests clearing filters.
+- Error: a reference video link that can't be opened is flagged on the exercise.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):

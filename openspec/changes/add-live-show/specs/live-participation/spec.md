@@ -23,8 +23,16 @@ The system SHALL let an attendee open their part and the song's materials for th
 ### Requirement: Check in and leave
 The system SHALL let attendees mark "I'm here" and "leaving now", and SHALL show the admin who is present.
 
-#### Scenario: Singer leaves
+#### Scenario: Leaving needs confirmation
 - **WHEN** an attendee taps "leaving now"
+- **THEN** the app asks them to confirm before telling the admin
+
+#### Scenario: Check in while offline
+- **WHEN** an attendee taps "I'm here" while their phone is reconnecting
+- **THEN** the check-in is kept and sent when the connection returns
+
+#### Scenario: Singer leaves
+- **WHEN** an attendee confirms "leaving now"
 - **THEN** the admin sees them as gone and any part left without a present claimant on an upcoming song is flagged
 
 ### Requirement: Offline tolerance
