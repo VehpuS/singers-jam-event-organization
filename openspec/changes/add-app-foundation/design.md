@@ -48,6 +48,15 @@ Neon Free plan limits (checked 2026-12-01 on neon.com pricing and FAQ pages):
 | 5 GB egress / month, shared with object storage | Sheet music PDFs stay under 1 GB | Only if audio is uploaded |
 | 6 h restore window, 1 manual snapshot | A mistake noticed next day can't be undone | Yes: nightly dump |
 
+Implementation notes (2026-12-13):
+
+- **Next.js 16.5, Cache Components off.** Almost every page depends on the signed-in singer, so plain request-time rendering is simpler than streaming every session read behind `<Suspense>`. Revisit if pages feel slow.
+- **Environment variables** are defined once in `src/env/schema.ts`: name, type, secret or not, browser-safe or not. Naming rule: the service, then the thing, in capitals (`DATABASE_URL`, `AUTH_GOOGLE_ID`); `NEXT_PUBLIC_` only for browser-safe values. The checker reads values only to test them and reports names and problems, never values. Vercel builds run it first.
+- **Database access:** `drizzle-orm/neon-serverless` (WebSocket pool, supports transactions) over the pooled `DATABASE_URL`; migrations over `DATABASE_URL_UNPOOLED`. Tests run the real migrations on in-memory PGlite, so no test database is needed.
+- **Admin** is per event (the event's creator, from add-event-setup). The permission helpers take an `Actor` whose `isAdmin` is computed for the event being changed.
+- **Edit history** stores each entity's full values after every edit rather than the previous values: reverting to a version means applying that version's snapshot, and the revert is itself a revision.
+- **Account deletion** relies on foreign keys: owned rows reference `users` with `on delete cascade`, history rows with `on delete set null`.
+
 ## Risks / Trade-offs
 
 - Google-only sign-in may exclude a few invitees → accepted for v1; another sign-in option can be added after the first working version if it is easy.
@@ -62,4 +71,4 @@ Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 ## Open Questions
 
-- Who builds it: the organizer, or should Claude open the first implementation PR?
+- Google sign-in on Vercel preview deployments: each preview has its own URL, which the Google OAuth client must list as a redirect URI. Test sign-in on the production URL, or add a fixed preview domain to the OAuth client.
