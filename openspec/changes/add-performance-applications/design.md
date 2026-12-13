@@ -25,6 +25,11 @@ A handful of acts per event. The performance segment defaults to 30 minutes.
 
 - A playback act needs audio at the venue → the application includes a playback link field and a note for tech needs.
 
+## States
+
+- Empty: no applications yet; for singers, "Applications close Thu 11 Feb".
+- Error: applying after the deadline explains that applications are closed.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):

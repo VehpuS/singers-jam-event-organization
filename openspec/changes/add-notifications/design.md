@@ -23,6 +23,11 @@ About 15 singers, all already in a group chat with the organizer. iOS web push w
 
 - Push setup on iOS is fiddly for users → inbox and suggested messages work without it, so push is a stretch goal.
 
+## States
+
+- Empty: the inbox says "Nothing yet: updates about the playlist and your parts appear here".
+- Error: push blocked by the browser or not supported (iPhone without home-screen install) shows how to enable it instead of a dead switch.
+
 ## Mocks
 
 Static HTML mocks of this change's key screens (open in a browser; sample data):

@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock: Admin remote and live participation</title><link rel="stylesheet" href="../mock.css">
-<style>.ctl { display:grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; } .ctl a { display:grid; place-items:center; height: 64px; border-radius: 16px; background: var(--surface); font-weight: 600; font-size: 17px; } .ctl a.next { background: var(--accent); color: var(--on-accent); } .timer { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }</style></head>
+<style>.ctl { display:grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; } .ctl a { display:grid; place-items:center; height: 64px; border-radius: 16px; background: var(--surface); font-weight: 600; font-size: 17px; } .ctl a.next { background: var(--accent); color: var(--on-accent); } .timer { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .timer small { font-size: 20px; font-weight: 500; color: var(--muted); } .reconnect { display:inline-flex; align-items:center; gap:6px; font-size:13px; color: var(--warn); background: var(--warn-soft); padding: 4px 10px; border-radius: 999px; }</style></head>
 <body>
-<div class="mock-note">Mock · add-live-show · During the event, phones · Left: the organizer's remote for the shared screen. Right: a singer's live view. Each shows only what matters this minute. <a href="../index.html">All mocks</a></div>
+<div class="mock-note">Mock · add-live-show · During the event, phones · Left: the organizer's remote for the shared screen. Middle: a singer's live view mid-song. Right: a singer arriving while their phone is reconnecting. Each shows only what matters this minute. <a href="../index.html">All mocks</a></div>
 <div class="stage">
   <div class="phone">
     <div class="statusbar"><span>21:12</span><span class="icons">▂▄▆ ▮</span></div>
-    <div class="navbar"><span class="navtitle">Live</span><span class="chip ok">Screen connected</span></div>
+    <div class="navbar"><span class="navtitle">Live</span><span class="chip ok">✓ Screen connected</span></div>
     <div class="content">
       <div>
         <div class="lsub" style="margin:0">Group jam · song 4 of 16</div>
         <div class="ltitle">A Heart Full of Love</div>
-        <div class="timer" style="margin-top:10px">02:41</div>
+        <div class="timer" style="margin-top:10px" aria-label="2 minutes 41 seconds of 3 minutes">2:41 <small>of 3:00</small></div>
+        <div class="note" style="padding:0">When paused, the timer here and on the screen reads "Paused" and Pause becomes Resume.</div>
       </div>
       <div class="ctl"><a>Back</a><a class="next">Next</a><a>Pause</a></div>
       <div class="list">
-        <div class="li"><div class="m"><div class="t open">Maya left</div><div class="s">Song 7 has no Joanne now</div></div><span class="chev"></span></div>
-        <div class="li"><div class="m"><div class="t">Up next</div><div class="s">Confrontation</div></div><span class="trail">Skip</span></div>
+        <div class="li"><div class="m"><div class="t open">⚠ Maya left</div><div class="s">Anything Goes (song 6) has no Reno now</div></div><span class="chev"></span></div>
+        <div class="li"><div class="m"><div class="t">Up next</div><div class="s">Confrontation</div></div><a class="tbtn">Skip</a></div>
       </div>
     </div>
   </div>
@@ -33,10 +34,27 @@
         <div class="li"><div class="m"><div class="t">Lyrics and my part</div></div><span class="chev"></span></div>
       </div>
       <div class="list">
-        <div class="li"><div class="m"><div class="s" style="margin:0 0 2px">You're up next in</div><div class="t">2 songs · Anything Goes</div></div></div>
+        <div class="li"><div class="m"><div class="s" style="margin:0 0 2px">Your next song, in 2 songs</div><div class="t">Anything Goes · Ensemble Alto</div></div></div>
+      </div>
+      <div class="list">
+        <div class="li"><div class="m"><div class="t">Heading out?</div><div class="s">Tell Dana you're leaving. You'll confirm first.</div></div><span class="chev"></span></div>
       </div>
     </div>
-    <div class="bottom"><a class="bigbtn ghost">I'm leaving now</a></div>
+    <div class="tabbar"><span class="on">Live</span><span>Playlist</span><span>My prep</span><span>Inbox</span></div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>19:04</span><span class="icons">▂▄▆ ▮</span></div>
+    <div class="content" style="padding-top:16px">
+      <div class="row" style="justify-content:space-between"><span class="reconnect" role="status">⟳ Reconnecting… last update 19:03</span></div>
+      <div>
+        <div class="ltitle">Welcome in, Noa</div>
+        <div class="lsub">Warmups have started: Body and breath</div>
+      </div>
+      <div class="list">
+        <div class="li"><div class="m"><div class="s" style="margin:0 0 2px">Your first song, in about 1h 40m</div><div class="t">One Day More · Ensemble Alto</div></div></div>
+      </div>
+    </div>
+    <div class="bottom"><a class="bigbtn">I'm here</a><p class="note" style="text-align:center; margin-top:8px">Lets Dana know you've arrived. Saved and sent when you're back online.</p></div>
     <div class="tabbar"><span class="on">Live</span><span>Playlist</span><span>My prep</span><span>Inbox</span></div>
   </div>
 </div>
