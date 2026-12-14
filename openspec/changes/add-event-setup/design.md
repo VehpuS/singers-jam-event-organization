@@ -38,6 +38,7 @@ Implementation notes (2026-12-14):
 - **Times equal to the start or end** are stored as "no time", so "whole evening" stays the default.
 - **Default window fits the default parts** (organizer feedback, 2026-12-14): 19:00 to 22:15 holds 15 minutes of setup, 45 of warmups, 30 of performances, a 15-minute break and 90 of jam exactly. A test keeps them in step.
 - **Onboarding help** (organizer feedback, 2026-12-14): a "How a singer jam works" disclosure tops the form, and the Theme, Time plan and Deadlines headings have info buttons that show a short explanation (`HelpHeading`, a disclosure rather than a hover tooltip so it works on touch).
+- **Date and time fields** (organizer's choice, 2026-12-14): React Aria Components, chosen over react-day-picker, Ark UI and the native inputs because it alone covers dates, times and a calendar, with touch screen reader testing. `DateField` (segments plus a calendar popover) and `TimeInput` (24-hour segments) render in the en-GB locale so the server and browser agree, and post `YYYY-MM-DD` and `HH:MM` through hidden inputs, so server actions are unchanged.
 - **"Reveal" rather than "waive"** (organizer feedback, 2026-12-14): the UI says "ask surprise acts to reveal". The database column keeps its first name, `waive_days_before`, to avoid a migration; the code calls it `revealDaysBefore`.
 
 ## Risks / Trade-offs

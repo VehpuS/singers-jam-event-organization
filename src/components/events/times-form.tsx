@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import type { ActionState } from "@/app/(app)/events/actions";
 import { Button } from "@/components/ui/button";
-import { Field } from "@/components/ui/field";
+import { TimeInput } from "@/components/ui/date-time";
 import { ErrorBox } from "@/components/ui/states";
 
 type State = ActionState & { input?: Record<string, string> };
@@ -40,17 +40,15 @@ export function TimesForm({
       </label>
       {!whole && (
         <div className="flex flex-col gap-3 rounded-lg bg-surface p-3.5">
-          <Field
+          <TimeInput
             name="arriveAt"
             label="I arrive at"
-            type="time"
             defaultValue={input?.arriveAt ?? arriveAt ?? startTime}
             hint={`The jam starts at ${startTime}.`}
           />
-          <Field
+          <TimeInput
             name="leaveAt"
             label="I leave at"
-            type="time"
             defaultValue={input?.leaveAt ?? leaveAt ?? endTime}
             hint={`It ends at ${endTime}.`}
           />

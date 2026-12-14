@@ -7,6 +7,12 @@ test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "Flow test runs on desktop only");
 });
 
+/** Types digits into a React Aria date or time field, starting at its first segment. */
+async function typeSegments(page: Page, label: string, digits: string) {
+  await page.getByRole("group", { name: label }).getByRole("spinbutton").first().click();
+  await page.keyboard.type(digits);
+}
+
 async function signInAs(page: Page, token: string, baseURL: string) {
   await page.context().addCookies([{ name: "authjs.session-token", value: token, url: baseURL }]);
 }
@@ -19,7 +25,7 @@ test("organizer creates and publishes an event; a singer joins, RSVPs and sets t
   await signInAs(admin, TEST_SESSION_TOKEN, baseURL!);
   await admin.goto("/events/new");
   await admin.getByLabel("Title", { exact: true }).fill("Broadway Night");
-  await admin.getByLabel("Date").fill("2030-05-10");
+  await typeSegments(admin, "Date", "10052030");
   await admin.getByRole("button", { name: "Create draft" }).click();
   await admin.waitForURL(/\/events\/[\w-]+\/admin$/);
   const eventPath = new URL(admin.url()).pathname.replace(/\/admin$/, "");
@@ -50,7 +56,7 @@ test("organizer creates and publishes an event; a singer joins, RSVPs and sets t
   );
   await guest.getByRole("link", { name: /Your times/ }).click();
   await guest.getByLabel("I'm there the whole evening").uncheck();
-  await guest.getByLabel("I leave at").fill("21:15");
+  await typeSegments(guest, "I leave at", "2115");
   await guest.getByRole("button", { name: "Save" }).click();
   await guest.waitForURL(`**${eventPath}`);
   await expect(guest.getByRole("link", { name: /Your times/ })).toContainText("Leaves early");

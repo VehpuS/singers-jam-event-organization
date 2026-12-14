@@ -45,7 +45,13 @@ async function expectFitsWidth(page: Page) {
 async function expectTouchTargets(page: Page) {
   const small = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [role=radio]")]
-      .filter((el) => el.offsetParent !== null && !el.closest("dialog:not([open])"))
+      // Skip hidden helpers, such as React Aria's aria-hidden autofill input.
+      .filter(
+        (el) =>
+          el.offsetParent !== null &&
+          !el.closest("dialog:not([open])") &&
+          !el.closest('[aria-hidden="true"]'),
+      )
       // A checkbox or radio inside a label is tapped through its label.
       .map((el) => ({
         el,
@@ -108,6 +114,20 @@ for (const scheme of ["light", "dark"] as const) {
     await expect(page.getByText(/gives the playlist a shape/)).toBeHidden();
   });
 }
+
+test("the date field's calendar opens, passes, and sets the date", async ({ page, baseURL }) => {
+  await signIn(page, baseURL!);
+  await page.goto("/events/new");
+  await page.getByRole("button", { name: "Open calendar" }).click();
+  const calendar = page.getByRole("dialog", { name: "Choose date" });
+  await expect(calendar).toBeVisible();
+  await expectAccessible(page);
+  await expectFitsWidth(page);
+  // Day 15 of the month the calendar opened on.
+  await calendar.getByRole("button", { name: /15/ }).first().click();
+  await expect(calendar).toBeHidden();
+  await expect(page.locator('input[name="date"]')).toHaveValue(/^\d{4}-\d{2}-15$/);
+});
 
 test("the display name sheet closes with Esc and returns focus to its row", async ({
   page,

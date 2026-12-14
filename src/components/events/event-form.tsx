@@ -2,6 +2,7 @@
 
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
+import { DateField, TimeInput } from "@/components/ui/date-time";
 import { Card, Field } from "@/components/ui/field";
 import { HelpHeading } from "@/components/ui/help-heading";
 import { ErrorBox } from "@/components/ui/states";
@@ -48,6 +49,7 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
   const [live, setLive] = useState<Values>(start);
   const timeZone = initial?.timeZone ?? deviceZone;
   const err = state.errors ?? {};
+  const setField = (name: string, value: string) => setLive((v) => ({ ...v, [name]: value }));
 
   const num = (k: string) => Number(live[k] ?? 0) || 0;
   const plan = timePlan({
@@ -119,30 +121,30 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
             maxLength={120}
             required
           />
-          <Field
+          <DateField
             name="date"
             label="Date"
-            type="date"
             defaultValue={start.date}
             error={err.date}
             required
+            onChange={(v) => setField("date", v)}
           />
           <div className="grid grid-cols-2 gap-3 *:min-w-0">
-            <Field
+            <TimeInput
               name="startTime"
               label="Starts"
-              type="time"
               defaultValue={start.startTime}
               error={err.startTime}
               required
+              onChange={(v) => setField("startTime", v)}
             />
-            <Field
+            <TimeInput
               name="endTime"
               label="Ends"
-              type="time"
               defaultValue={start.endTime}
               error={err.endTime}
               required
+              onChange={(v) => setField("endTime", v)}
             />
           </div>
           <p className="text-sm text-muted-foreground">

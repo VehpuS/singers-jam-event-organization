@@ -33,7 +33,7 @@ HTML mocks of the key screens for every mode (admin, participant, shared screen,
 
 The priority is to keep things simple, free to deploy, and built on stable, well-maintained tools. Neon replaced Supabase because Supabase free projects pause when idle, and jams are weeks apart.
 
-TypeScript, Next.js (App Router), Tailwind CSS + shadcn/ui, Neon Postgres (Free plan) + Drizzle ORM, Auth.js with Google sign-in, Neon Object Storage, Web Push (VAPID), installable PWA, hosted on Vercel. Details and free-tier limits are in [`add-app-foundation/design.md`](openspec/changes/add-app-foundation/design.md).
+TypeScript, Next.js (App Router), Tailwind CSS + shadcn/ui, React Aria Components for date and time fields, Neon Postgres (Free plan) + Drizzle ORM, Auth.js with Google sign-in, Neon Object Storage, Web Push (VAPID), installable PWA, hosted on Vercel. Details and free-tier limits are in [`add-app-foundation/design.md`](openspec/changes/add-app-foundation/design.md).
 
 ## Decisions
 
@@ -52,6 +52,7 @@ Settled by the organizer (2026-12-10 unless dated):
 | When is the first jam? | Not fixed in the plan: the organizer sets the date in the app, and deadlines count back from it (2026-12-11) | add-event-setup |
 | Is web push in v1? | No, it comes in v1.1; v1 has the in-app inbox and suggested messages (2026-12-11) | add-notifications |
 | Who builds v1? | Claude, through pull requests the organizer reviews (2026-12-13) | add-app-foundation |
+| Which date and time pickers? | React Aria Components (Apache-2.0): shared `DateField` and `TimeInput` in `src/components/ui/date-time.tsx`, reused by every feature, rather than the browser's own inputs (2026-12-14) | add-event-setup |
 
 ## Open questions
 
