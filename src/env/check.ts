@@ -10,15 +10,16 @@ type EnvSource = Readonly<Record<string, string | undefined>>;
 
 function kindProblem(value: string, kind: EnvKind): string | null {
   if (kind.type === "url") {
+    const example = kind.example ? ` (for example ${kind.example})` : "";
     let protocol: string;
     try {
       protocol = new URL(value).protocol;
     } catch {
-      return "is not a valid URL";
+      return `is not a valid URL${example}`;
     }
     return kind.protocols.includes(protocol)
       ? null
-      : `must be a URL starting with ${kind.protocols.map((p) => `${p}//`).join(" or ")}`;
+      : `must be a URL starting with ${kind.protocols.map((p) => `${p}//`).join(" or ")}${example}`;
   }
   if (kind.minLength !== undefined && value.length < kind.minLength) {
     return `must be at least ${kind.minLength} characters`;
