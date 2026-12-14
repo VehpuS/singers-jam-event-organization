@@ -78,6 +78,8 @@ test("the display name sheet closes with Esc and returns focus to its row", asyn
   await row.click();
   const sheet = page.getByRole("dialog", { name: "Display name" });
   await expect(sheet).toBeVisible();
+  // Scan once the slide-in has finished: mid-fade text has lower contrast.
+  await sheet.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   await expectAccessible(page);
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
