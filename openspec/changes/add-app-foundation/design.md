@@ -68,7 +68,7 @@ Implementation notes (2026-12-13):
 
 - Empty, loading and error patterns are shared by every screen ([states mock](../../mocks/add-app-foundation/states.html)). An empty state says why it is empty and offers the next step. Loading uses skeleton rows the size of real rows, shown after 300 ms. An error says what happened and how to recover, and keeps the user's input.
 - Sign-in: Google sign-in cancelled or failed returns to the invite screen with a one-line reason. An expired invite link explains that the organizer made a new one.
-- Admin on a phone: admin screens are desktop-first, but they must stay usable on a phone. Tables become stacked cards below about 600px of container width (container queries), and the side nav becomes a menu. This is the default until the organizer says admin is desktop-only.
+- Admin on a phone: admin screens are desktop-first, but they must stay usable on a phone. Tables become stacked cards below about 600px of container width (container queries), and the side nav becomes a menu. The organizer confirmed on 2026-12-11 that admin screens must work on phones as well as desktop.
 
 ## Mocks
 
@@ -79,5 +79,4 @@ Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 ## Open Questions
 
-- Will the organizer use the admin screens on a phone? The default above keeps them usable there (stacked tables); if admin is desktop-only, that work can be dropped.
 - Google sign-in on Vercel preview deployments: each preview has its own URL, which the Google OAuth client must list as a redirect URI. Test sign-in on the production URL, or add a fixed preview domain to the OAuth client.

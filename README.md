@@ -37,7 +37,7 @@ TypeScript, Next.js (App Router), Tailwind CSS + shadcn/ui, Neon Postgres (Free 
 
 ## Decisions
 
-Settled by the organizer on 2026-12-10:
+Settled by the organizer (2026-12-10 unless dated):
 
 | Question | Decision | Where |
 | --- | --- | --- |
@@ -48,15 +48,14 @@ Settled by the organizer on 2026-12-10:
 | Sign-in without a Google account? | Not in v1; add later, after a first working version, if it is easy | add-app-foundation |
 | Stack | As above: simple, free, stable | add-app-foundation |
 | License | MIT, revisit only if a dependency requires it | LICENSE |
+| Will the organizer use admin screens on a phone? | Yes: admin screens work on phones as well as desktop (2026-12-11) | add-app-foundation |
+| When is the first jam? | Not fixed in the plan: the organizer sets the date in the app, and deadlines count back from it (2026-12-11) | add-event-setup |
+| Is web push in v1? | No, it comes in v1.1; v1 has the in-app inbox and suggested messages (2026-12-11) | add-notifications |
 | Who builds v1? | Claude, through pull requests the organizer reviews (2026-12-13) | add-app-foundation |
 
 ## Open questions
 
-| Question | Where |
-| --- | --- |
-| When is the first jam? Deadlines and the build timeline count back from it. | add-event-setup |
-| Is web push in v1 or v1.1? The plan has it as a stretch goal. | add-notifications |
-| Will the organizer use admin screens on a phone? (Default: yes, tables stack into cards.) | add-app-foundation |
+None right now. New ones go in the "Open Questions" section of the change's `design.md` and in this table.
 
 ## Development
 

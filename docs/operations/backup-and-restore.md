@@ -4,12 +4,12 @@ Neon's Free plan keeps 6 hours of restore history. The [Nightly backup](../../.g
 
 ## One-time setup
 
-1. In GitHub, open **Settings > Secrets and variables > Actions** and add two repository secrets:
+1. In GitHub, open **Settings > Environments**, create an environment named `production`, limit its deployment branches to `main`, and leave required reviewers off (the nightly job must run unattended). Add two environment secrets to it:
    - `DATABASE_URL_UNPOOLED`: the production direct connection string (the same value as in Vercel).
    - `BACKUP_PASSPHRASE`: a long random passphrase, for example from `openssl rand -base64 32`. Keep a copy in a password manager: without it the backups can't be opened.
 2. Run the workflow once by hand (**Actions > Nightly backup > Run workflow**) and check that an artifact appears.
 
-Until both secrets exist, the workflow skips with a warning instead of failing.
+The backup job names `environment: production`, so it can read these secrets. Because the environment only allows `main`, the job runs from `main` only, which is where scheduled runs start; a manual run must also pick `main`. Until both secrets exist, the workflow skips with a warning instead of failing.
 
 ## Restore
 
