@@ -109,7 +109,8 @@ export const events = pgTable("events", {
   jamMinutes: integer("jam_minutes").notNull().default(90),
   lockDaysBefore: integer("lock_days_before").notNull().default(7),
   applicationsDaysBefore: integer("applications_days_before").notNull().default(7),
-  waiveDaysBefore: integer("waive_days_before").notNull().default(2),
+  // Column keeps its first name; the app calls it the surprise reveal deadline.
+  revealDaysBefore: integer("waive_days_before").notNull().default(2),
   status: text("status").$type<EventStatus>().notNull().default("draft"),
   inviteToken: text("invite_token").notNull().unique(),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),

@@ -3,7 +3,7 @@
 ## 1. Inbox
 
 - [ ] 1.1 Notification table and inbox UI with unread counts
-- [ ] 1.2 Emit notifications from suggestions, lock, performances, waive requests and deadline reminders
+- [ ] 1.2 Emit notifications from suggestions, lock, performances, surprise reveal requests and deadline reminders
 
 ## 2. Suggested messages
 

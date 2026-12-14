@@ -78,12 +78,34 @@ for (const scheme of ["light", "dark"] as const) {
       test(`signed in ${path}`, async ({ page, baseURL }) => {
         await signIn(page, baseURL!);
         await page.goto(path);
+        // The sign-in page also has an h1, so make sure the session was accepted.
+        expect(new URL(page.url()).pathname).not.toBe("/sign-in");
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expectAccessible(page);
         await expectFitsWidth(page);
         if (test.info().project.name !== "desktop") await expectTouchTargets(page);
       });
     }
+  });
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the event form's help panels open and pass in ${scheme}`, async ({ page, baseURL }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await signIn(page, baseURL!);
+    await page.goto("/events/new");
+    await page.getByText("How a singer jam works").click();
+    for (const name of ["About theme", "About time plan", "About deadlines"]) {
+      const button = page.getByRole("button", { name });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+    }
+    await expect(page.getByText("ask them, privately, to reveal it")).toBeVisible();
+    await expectAccessible(page);
+    await expectFitsWidth(page);
+    if (test.info().project.name !== "desktop") await expectTouchTargets(page);
+    await page.getByRole("button", { name: "About theme" }).click();
+    await expect(page.getByText(/gives the playlist a shape/)).toBeHidden();
   });
 }
 

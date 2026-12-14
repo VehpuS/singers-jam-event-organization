@@ -10,7 +10,7 @@
 ## 2. Admin
 
 - [x] 2.1 Create/edit event form with default durations and deadlines
-  - `/events/new` and `/events/[id]/admin` share `EventForm`: live total against the event window (warns when over) and live deadline dates. Server-side checks in `parseEventValues`; a failed save keeps what was typed.
+  - `/events/new` and `/events/[id]/admin` share `EventForm`: live total against the event window (warns when over) and live deadline dates. Server-side checks in `parseEventValues`; a failed save keeps what was typed. Default times fit the default parts, and info buttons explain the theme, time plan and deadlines.
 - [x] 2.2 Publish, lock-now, start-show and end-show actions with status rules
   - `src/lib/event-status.ts`: transitions, the lazily applied lock deadline, and which singer actions each status allows. Publishing needs a theme and a venue (the reason shows inline).
 - [x] 2.3 Attendee list with RSVP counts and availability windows

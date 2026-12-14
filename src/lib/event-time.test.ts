@@ -10,6 +10,7 @@ import {
   timePlan,
   zonedInstant,
 } from "./event-time";
+import { EVENT_DEFAULTS } from "./event-fields";
 
 const jam = {
   date: "2027-02-14",
@@ -18,7 +19,7 @@ const jam = {
   timeZone: "Asia/Jerusalem",
   lockDaysBefore: 7,
   applicationsDaysBefore: 7,
-  waiveDaysBefore: 2,
+  revealDaysBefore: 2,
 };
 
 describe("dates and times", () => {
@@ -59,7 +60,7 @@ describe("deadlines", () => {
   it("locks the playlist 7 days before by default", () => {
     const d = deadlinesOf(jam);
     expect(formatDay(d.lock, jam.timeZone)).toBe("Sun 7 Feb");
-    expect(formatDay(d.waiveRequests, jam.timeZone)).toBe("Fri 12 Feb");
+    expect(formatDay(d.revealRequests, jam.timeZone)).toBe("Fri 12 Feb");
   });
 
   it("moves every deadline when the date moves", () => {
@@ -70,7 +71,7 @@ describe("deadlines", () => {
     expect(after.performanceApplications.getTime() - before.performanceApplications.getTime()).toBe(
       week,
     );
-    expect(after.waiveRequests.getTime() - before.waiveRequests.getTime()).toBe(week);
+    expect(after.revealRequests.getTime() - before.revealRequests.getTime()).toBe(week);
   });
 });
 
@@ -86,6 +87,10 @@ describe("time plan", () => {
       jamMinutes: 90,
     });
     expect(plan).toEqual({ planned: 195, available: 180, over: 15 });
+  });
+
+  it("fills the default window exactly with the default parts", () => {
+    expect(timePlan(EVENT_DEFAULTS).over).toBe(0);
   });
 });
 

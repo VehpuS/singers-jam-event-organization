@@ -113,21 +113,21 @@ export interface Deadlines {
   /** Song suggestions close and the playlist locks. */
   lock: Date;
   performanceApplications: Date;
-  /** Last day the admin can ask a performer to waive a surprise. */
-  waiveRequests: Date;
+  /** Last day the admin can ask surprise performers to reveal their act. */
+  revealRequests: Date;
 }
 
 export function deadlinesOf(
   e: EventWhen & {
     lockDaysBefore: number;
     applicationsDaysBefore: number;
-    waiveDaysBefore: number;
+    revealDaysBefore: number;
   },
 ): Deadlines {
   return {
     lock: deadline(e, e.lockDaysBefore),
     performanceApplications: deadline(e, e.applicationsDaysBefore),
-    waiveRequests: deadline(e, e.waiveDaysBefore),
+    revealRequests: deadline(e, e.revealDaysBefore),
   };
 }
 

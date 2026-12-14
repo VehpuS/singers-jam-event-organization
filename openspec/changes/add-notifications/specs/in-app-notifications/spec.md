@@ -14,7 +14,7 @@ The system SHALL keep an in-app inbox per user with unread counts.
 - **THEN** the app shows an unread count of 2
 
 ### Requirement: Notification triggers
-The system SHALL notify the affected user when their suggestion is accepted or rejected (with feedback), when the playlist is locked, when their performance application is decided, when they receive a waive-surprise request, and before the lock deadline.
+The system SHALL notify the affected user when their suggestion is accepted or rejected (with feedback), when the playlist is locked, when their performance application is decided, when they receive a request to reveal their surprise act, and before the lock deadline.
 
 #### Scenario: Rejected suggestion
 - **WHEN** the admin rejects a singer's suggestion with feedback

@@ -8,7 +8,7 @@ About 30 minutes of each jam are performances. Singers apply, alone or in groups
 
 - Performance applications: performers (one or more attendees), title, style (acoustic, a cappella, playback), duration, surprise flag.
 - Admin approval, decline and ordering within the performance segment.
-- Surprise handling: hidden as "Surprise" from everyone but the admin; the admin can privately ask the performers to waive the surprise, and they decide.
+- Surprise handling: hidden as "Surprise" from everyone but the admin; the admin can privately ask the performers to reveal their act, and they decide.
 - Applications are owned by their performers.
 
 Out of scope for v1: uploading playback tracks (stay as links).

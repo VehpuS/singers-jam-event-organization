@@ -3,6 +3,7 @@
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, Field } from "@/components/ui/field";
+import { HelpHeading } from "@/components/ui/help-heading";
 import { ErrorBox } from "@/components/ui/states";
 import type { EventFormState } from "@/app/(app)/events/actions";
 import { deadlinesOf, formatDay, isDate, isTime, timePlan } from "@/lib/event-time";
@@ -19,7 +20,7 @@ const SEGMENTS: Record<(typeof DURATION_FIELDS)[number], string> = {
 const DEADLINES: Record<(typeof DEADLINE_FIELDS)[number], string> = {
   lockDaysBefore: "Suggestions close, playlist locks",
   applicationsDaysBefore: "Performance applications close",
-  waiveDaysBefore: "Last waive-surprise request",
+  revealDaysBefore: "Last day to ask surprise acts to reveal",
 };
 
 const noop = () => () => {};
@@ -50,8 +51,8 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
 
   const num = (k: string) => Number(live[k] ?? 0) || 0;
   const plan = timePlan({
-    startTime: isTime(live.startTime) ? live.startTime : "19:00",
-    endTime: isTime(live.endTime) ? live.endTime : "22:00",
+    startTime: isTime(live.startTime) ? live.startTime : EVENT_DEFAULTS.startTime,
+    endTime: isTime(live.endTime) ? live.endTime : EVENT_DEFAULTS.endTime,
     setupMinutes: num("setupMinutes"),
     warmupMinutes: num("warmupMinutes"),
     performanceMinutes: num("performanceMinutes"),
@@ -67,13 +68,13 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
           timeZone,
           lockDaysBefore: num("lockDaysBefore"),
           applicationsDaysBefore: num("applicationsDaysBefore"),
-          waiveDaysBefore: num("waiveDaysBefore"),
+          revealDaysBefore: num("revealDaysBefore"),
         })
       : null;
   const deadlineDate: Record<string, Date | undefined> = {
     lockDaysBefore: dates?.lock,
     applicationsDaysBefore: dates?.performanceApplications,
-    waiveDaysBefore: dates?.waiveRequests,
+    revealDaysBefore: dates?.revealRequests,
   };
 
   return (
@@ -88,6 +89,21 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
       noValidate
     >
       <input type="hidden" name="timeZone" value={timeZone} />
+      <details className="rounded-lg text-sm leading-relaxed [&_p]:mt-2">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary">
+          How a singer jam works
+        </summary>
+        <p>
+          A singer jam is an evening of singing together, sized for about 15 people. It runs in
+          parts: warmups and exercises, a few performances that singers apply for, and a group jam
+          where everyone sings through a shared playlist.
+        </p>
+        <p>
+          Before the event, singers suggest songs that fit the theme and mark the parts they want to
+          sing. The app proposes a playlist that gives every singer something to sing, you adjust
+          it, and then it locks so everyone has time to prepare.
+        </p>
+      </details>
       {state.error && <ErrorBox title={state.error} />}
       {state.errors && <ErrorBox title="Some fields need a look. Nothing was saved yet." />}
       <div className="grid gap-4 *:min-w-0 lg:grid-cols-2 lg:items-start landscape-phone:grid-cols-2">
@@ -139,7 +155,14 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
             error={err.venue}
             maxLength={200}
           />
-          <h2 className="mt-2 text-lg font-semibold">Theme</h2>
+          <HelpHeading title="Theme" className="mt-2">
+            <p>
+              The theme gives the playlist a shape, such as &ldquo;operatic&rdquo;,
+              &ldquo;characters in conflict&rdquo; or one songwriter. Singers see it when they
+              suggest songs, and you can turn down an off-theme suggestion with a note saying why.
+            </p>
+            <p>You can leave it empty for now, but you need one before you publish.</p>
+          </HelpHeading>
           <Field
             name="themeTitle"
             label="Theme title"
@@ -158,9 +181,17 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
         </Card>
         <div className="flex flex-col gap-4">
           <Card aria-labelledby="plan">
-            <h2 id="plan" className="text-lg font-semibold">
-              Time plan
-            </h2>
+            <HelpHeading id="plan" title="Time plan">
+              <p>
+                The parts of the evening, in order. Setup and welcome is for arriving and saying
+                hello. Warmups and exercises are led by you or by singers who sign up. Performances
+                are the acts singers applied with. The group jam is the shared playlist.
+              </p>
+              <p>
+                Together they should fit between the start and end times. The line under the list
+                tells you when they don&apos;t.
+              </p>
+            </HelpHeading>
             <p className="text-sm text-muted-foreground">Minutes for each part of the evening.</p>
             <div className="grid grid-cols-[1fr_6rem] items-center gap-x-3 gap-y-2">
               {DURATION_FIELDS.map((k) => (
@@ -176,9 +207,20 @@ export function EventForm({ action, initial, submitLabel }: EventFormProps) {
             </p>
           </Card>
           <Card aria-labelledby="deadlines">
-            <h2 id="deadlines" className="text-lg font-semibold">
-              Deadlines
-            </h2>
+            <HelpHeading id="deadlines" title="Deadlines">
+              <p>
+                <b>Suggestions close, playlist locks:</b> singers stop suggesting songs and the
+                playlist is fixed, so everyone has time to learn their parts.
+              </p>
+              <p>
+                <b>Performance applications close:</b> the last day to apply to perform.
+              </p>
+              <p>
+                <b>Surprise acts:</b> a performer can keep their act a surprise, hidden from
+                everyone but you. Until this deadline you can ask them, privately, to reveal it, for
+                example to plan the order or equipment. They decide.
+              </p>
+            </HelpHeading>
             <p className="text-sm text-muted-foreground">
               Days before the event. They move with the date.
             </p>

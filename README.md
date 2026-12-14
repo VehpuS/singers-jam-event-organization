@@ -74,7 +74,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `npm test` | Unit and database tests (Vitest, in-memory PGlite: no database needed) |
 | `npm run lint` / `npm run format:check` / `npm run typecheck` | The checks CI runs on every pull request |
-| `npm run test:e2e` | Accessibility and layout checks in a browser (Playwright + axe) against `next build` output; needs a local Postgres in `DATABASE_URL` and `DATABASE_URL_UNPOOLED` |
+| `npm run test:e2e` | Accessibility and layout checks in a browser (Playwright + axe) against `next build` output; needs a local Postgres in `DATABASE_URL` and `DATABASE_URL_UNPOOLED`, and `AUTH_TRUST_HOST=true` |
 | `npm run db:generate` | Writes a new migration after a change to `src/db/schema.ts` |
 | `npm run env:check` | Checks the environment against `src/env/schema.ts`; prints names, never values |
 

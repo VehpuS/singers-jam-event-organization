@@ -29,7 +29,7 @@ export interface EventValues {
   jamMinutes: number;
   lockDaysBefore: number;
   applicationsDaysBefore: number;
-  waiveDaysBefore: number;
+  revealDaysBefore: number;
 }
 
 export type FieldErrors = Partial<Record<keyof EventValues, string>>;
@@ -84,7 +84,7 @@ export function parseEventValues(
     jamMinutes: int("jamMinutes", 600),
     lockDaysBefore: int("lockDaysBefore", 90),
     applicationsDaysBefore: int("applicationsDaysBefore", 90),
-    waiveDaysBefore: int("waiveDaysBefore", 90),
+    revealDaysBefore: int("revealDaysBefore", 90),
   };
   return Object.keys(errors).length > 0 ? { errors } : { values };
 }

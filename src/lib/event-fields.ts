@@ -10,12 +10,13 @@ export const DURATION_FIELDS = [
 export const DEADLINE_FIELDS = [
   "lockDaysBefore",
   "applicationsDaysBefore",
-  "waiveDaysBefore",
+  "revealDaysBefore",
 ] as const;
 
+/** Defaults for a new event. The parts add up to exactly the start-to-end window. */
 export const EVENT_DEFAULTS = {
   startTime: "19:00",
-  endTime: "22:00",
+  endTime: "22:15",
   setupMinutes: 15,
   warmupMinutes: 45,
   performanceMinutes: 30,
@@ -23,5 +24,5 @@ export const EVENT_DEFAULTS = {
   jamMinutes: 90,
   lockDaysBefore: 7,
   applicationsDaysBefore: 7,
-  waiveDaysBefore: 2,
+  revealDaysBefore: 2,
 } as const;
