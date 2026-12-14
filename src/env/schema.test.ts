@@ -67,7 +67,9 @@ describe("checkEnv", () => {
   });
 
   it("reports each missing variable by name", () => {
-    expect(checkEnv({}).map((p) => p.name)).toEqual(ENV_NAMES);
+    expect(checkEnv({}).map((p) => p.name)).toEqual(
+      ENV_NAMES.filter((n) => n !== "AUTH_REDIRECT_PROXY_URL"),
+    );
     expect(checkEnv({ ...VALID, AUTH_SECRET: "  " })).toEqual([
       { name: "AUTH_SECRET", problem: "is missing" },
     ]);
@@ -107,5 +109,19 @@ describe("checkEnv", () => {
 describe.runIf(process.env.VERCEL || process.env.ENV_CHECK)("this environment", () => {
   it("has every variable with the right type", () => {
     expect(checkEnv(process.env)).toEqual([]);
+  });
+});
+
+describe("optional variables", () => {
+  it("allows AUTH_REDIRECT_PROXY_URL to be absent, but checks it when set", () => {
+    expect(checkEnv(VALID)).toEqual([]);
+    expect(
+      checkEnv({ ...VALID, AUTH_REDIRECT_PROXY_URL: "http://insecure.example/api/auth" }),
+    ).toEqual([
+      { name: "AUTH_REDIRECT_PROXY_URL", problem: "must be a URL starting with https://" },
+    ]);
+    expect(checkEnv({ ...VALID, AUTH_REDIRECT_PROXY_URL: "https://jam.example/api/auth" })).toEqual(
+      [],
+    );
   });
 });

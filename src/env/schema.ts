@@ -67,6 +67,15 @@ export const ENV_SCHEMA = {
     secret: true,
     browserSafe: false,
   },
+  AUTH_REDIRECT_PROXY_URL: {
+    service: "AUTH",
+    description:
+      "Optional. The production site's auth URL (https://<production domain>/api/auth). Lets preview deployments sign in with Google through production, since Google only accepts listed redirect URIs. Set it for Preview and Production.",
+    kind: { type: "url", protocols: ["https:"] },
+    secret: false,
+    browserSafe: false,
+    required: false,
+  },
   DATABASE_URL: {
     service: "DATABASE",
     description: "Neon connection string through the pooler, used by the app.",

@@ -79,4 +79,4 @@ Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 ## Open Questions
 
-- Google sign-in on Vercel preview deployments: each preview has its own URL, which the Google OAuth client must list as a redirect URI. Test sign-in on the production URL, or add a fixed preview domain to the OAuth client.
+- Google sign-in on Vercel preview deployments: each preview has its own URL, and Google accepts only listed redirect URIs (no wildcards). The app supports Auth.js's redirect proxy: with `AUTH_REDIRECT_PROXY_URL=https://<production domain>/api/auth` set for Preview and Production (and the same `AUTH_SECRET` in both), previews sign in through production's callback. Waiting on the production domain to be confirmed.

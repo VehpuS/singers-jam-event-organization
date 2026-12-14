@@ -86,6 +86,7 @@ Every variable is defined in [`src/env/schema.ts`](src/env/schema.ts) with its t
 | --- | --- |
 | `AUTH_SECRET` | Auth.js signing key |
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth client |
+| `AUTH_REDIRECT_PROXY_URL` | Optional: `https://<production domain>/api/auth`, so preview deployments sign in with Google through production |
 | `DATABASE_URL` | Neon pooled connection, used by the app |
 | `DATABASE_URL_UNPOOLED` | Neon direct connection, used for migrations and backups |
 
