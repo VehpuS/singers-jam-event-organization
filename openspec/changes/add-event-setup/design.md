@@ -49,4 +49,4 @@ Static HTML mocks of this change's key screens (open in a browser; sample data):
 
 ## Open Questions
 
-- When is the first jam? The default deadlines and the build timeline count back from that date.
+None. The first jam's date is not fixed in the plan: the organizer sets it in the app, and the default deadlines count back from it (organizer, 2026-12-11).

@@ -10,7 +10,7 @@
 - [ ] 2.1 Message draft table and generators for each trigger
 - [ ] 2.2 Admin drafts list with edit, copy and mark-used
 
-## 3. Web push (stretch for v1)
+## 3. Web push (v1.1)
 
 - [ ] 3.1 VAPID keys, push subscription table and service worker handler
 - [ ] 3.2 Per-category opt-in settings and post-first-action prompt (install-first on iOS)

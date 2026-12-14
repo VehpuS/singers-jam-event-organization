@@ -19,8 +19,8 @@ context: |
   avatar. Songs, parts, materials and library exercises are shared wiki-style;
   led exercises and performance applications belong to the person who made them.
 
-  Notifications: in-app inbox, opt-in web push, and admin-reviewed suggested
-  messages. The app never sends email and never sends a message without the
+  Notifications: in-app inbox and admin-reviewed suggested messages in v1; opt-in web push in v1.1
+  (organizer, 2026-12-11). The app never sends email and never sends a message without the
   admin's tap.
 
   Stack principle (organizer, 2026-12-10): keep it simple, free to deploy, and

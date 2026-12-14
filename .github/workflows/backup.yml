@@ -1,0 +1,59 @@
+# Nightly encrypted database backup. Neon's Free plan keeps only 6 hours of
+# restore history, so this keeps 30 days of nightly dumps as workflow artifacts.
+# The repository is public, so dumps are encrypted before upload.
+#
+# Needs two secrets in the "production" environment (Settings > Environments >
+# production), which is limited to the main branch:
+#   DATABASE_URL_UNPOOLED  the production Neon direct connection string
+#   BACKUP_PASSPHRASE      a long random passphrase; keep a copy outside GitHub
+# Restore steps: docs/operations/backup-and-restore.md
+name: Nightly backup
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    # Environment secrets are only available to jobs that name the environment.
+    environment: production
+    env:
+      DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$DATABASE_URL_UNPOOLED" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning::Backup skipped: add the DATABASE_URL_UNPOOLED and BACKUP_PASSPHRASE secrets to the production environment."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dump and encrypt
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          file="singer-jam-$(date -u +%Y-%m-%dT%H%M).dump"
+          # A recent pg_dump can dump older servers, so use the latest image.
+          docker run --rm -e DATABASE_URL_UNPOOLED postgres:18 \
+            sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL_UNPOOLED"' > "$file"
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output "$file.gpg" "$file" <<< "$BACKUP_PASSPHRASE"
+          rm "$file"
+          echo "FILE=$file.gpg" >> "$GITHUB_ENV"
+
+      - name: Upload
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILE }}
+          path: ${{ env.FILE }}
+          retention-days: 30
+          if-no-files-found: error

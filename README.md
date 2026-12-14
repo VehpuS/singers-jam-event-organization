@@ -6,7 +6,7 @@ The organizer sets a theme, singers suggest songs and claim the parts they want 
 
 ## Status
 
-Planning. There is no application code yet. The plan lives in [`openspec/`](openspec/) as [OpenSpec](https://github.com/Fission-AI/OpenSpec) change proposals, one per v1 feature area. v1 targets one in-house jam of about 15 singers.
+Building v1. The first change, `add-app-foundation` (sign-in, profile, permissions, app shell, backups), is implemented; the rest are still plans. The plan lives in [`openspec/`](openspec/) as [OpenSpec](https://github.com/Fission-AI/OpenSpec) change proposals, one per v1 feature area. v1 targets one in-house jam of about 15 singers.
 
 ## Plan at a glance
 
@@ -37,7 +37,7 @@ TypeScript, Next.js (App Router), Tailwind CSS + shadcn/ui, Neon Postgres (Free 
 
 ## Decisions
 
-Settled by the organizer on 2026-12-10:
+Settled by the organizer (2026-12-10 unless dated):
 
 | Question | Decision | Where |
 | --- | --- | --- |
@@ -48,15 +48,49 @@ Settled by the organizer on 2026-12-10:
 | Sign-in without a Google account? | Not in v1; add later, after a first working version, if it is easy | add-app-foundation |
 | Stack | As above: simple, free, stable | add-app-foundation |
 | License | MIT, revisit only if a dependency requires it | LICENSE |
+| Will the organizer use admin screens on a phone? | Yes: admin screens work on phones as well as desktop (2026-12-11) | add-app-foundation |
+| When is the first jam? | Not fixed in the plan: the organizer sets the date in the app, and deadlines count back from it (2026-12-11) | add-event-setup |
+| Is web push in v1? | No, it comes in v1.1; v1 has the in-app inbox and suggested messages (2026-12-11) | add-notifications |
+| Who builds v1? | Claude, through pull requests the organizer reviews (2026-12-13) | add-app-foundation |
 
 ## Open questions
 
-| Question | Where |
+None right now. New ones go in the "Open Questions" section of the change's `design.md` and in this table.
+
+## Development
+
+Needs Node.js 22 or later.
+
+```sh
+npm install
+vercel env pull .env.local   # or copy .env.example to .env.local and fill it in
+                             # (a local Postgres URL such as postgresql://postgres:postgres@localhost:5432/jam works too)
+npm run env:check            # checks every variable exists and has the right type
+npm run db:migrate           # applies migrations in drizzle/
+npm run dev                  # http://localhost:3000
+```
+
+| Command | What it does |
 | --- | --- |
-| When is the first jam? Deadlines and the build timeline count back from it. | add-event-setup |
-| Who builds v1? | add-app-foundation |
-| Is web push in v1 or v1.1? The plan has it as a stretch goal. | add-notifications |
-| Will the organizer use admin screens on a phone? (Default: yes, tables stack into cards.) | add-app-foundation |
+| `npm test` | Unit and database tests (Vitest, in-memory PGlite: no database needed) |
+| `npm run lint` / `npm run format:check` / `npm run typecheck` | The checks CI runs on every pull request |
+| `npm run test:e2e` | Accessibility and layout checks in a browser (Playwright + axe) against `next build` output; needs a local Postgres in `DATABASE_URL` and `DATABASE_URL_UNPOOLED` |
+| `npm run db:generate` | Writes a new migration after a change to `src/db/schema.ts` |
+| `npm run env:check` | Checks the environment against `src/env/schema.ts`; prints names, never values |
+
+### Environment variables
+
+Every variable is defined in [`src/env/schema.ts`](src/env/schema.ts) with its type and whether it is secret. Names are the service, then the thing, in capitals (`DATABASE_URL`, `AUTH_GOOGLE_ID`); `NEXT_PUBLIC_` goes in front only for values that are safe in a browser. To add one, add it to the schema (the test checks the name), then add it in Vercel. Vercel builds run `env:check` and migrations before `next build`.
+
+| Name | What it is |
+| --- | --- |
+| `AUTH_SECRET` | Auth.js signing key |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google OAuth client |
+| `AUTH_REDIRECT_PROXY_URL` | Optional: `https://<production domain>/api/auth`, so preview deployments sign in with Google through production |
+| `DATABASE_URL` | Neon pooled connection, used by the app |
+| `DATABASE_URL_UNPOOLED` | Neon direct connection, used for migrations and backups |
+
+Backups: see [docs/operations/backup-and-restore.md](docs/operations/backup-and-restore.md).
 
 ## Working with OpenSpec
 

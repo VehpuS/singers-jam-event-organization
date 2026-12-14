@@ -8,7 +8,7 @@ Singers need to hear about things that affect them (rejected suggestion, locked 
 
 - An in-app inbox, on by default, for events that affect a singer.
 - Suggested messages: ready-to-send texts generated at key moments, which the admin reviews and copies or sends; nothing is sent automatically.
-- Opt-in web push per category, asked only after a singer's first action (stretch goal for v1, otherwise v1.1).
+- Opt-in web push per category, asked only after a singer's first action (v1.1, decided 2026-12-11).
 
 Out of scope: email of any kind.
 
