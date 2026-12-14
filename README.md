@@ -64,6 +64,7 @@ Needs Node.js 22 or later.
 ```sh
 npm install
 vercel env pull .env.local   # or copy .env.example to .env.local and fill it in
+                             # (a local Postgres URL such as postgresql://postgres:postgres@localhost:5432/jam works too)
 npm run env:check            # checks every variable exists and has the right type
 npm run db:migrate           # applies migrations in drizzle/
 npm run dev                  # http://localhost:3000
@@ -73,6 +74,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `npm test` | Unit and database tests (Vitest, in-memory PGlite: no database needed) |
 | `npm run lint` / `npm run format:check` / `npm run typecheck` | The checks CI runs on every pull request |
+| `npm run test:e2e` | Accessibility and layout checks in a browser (Playwright + axe) against `next build` output; needs a local Postgres in `DATABASE_URL` and `DATABASE_URL_UNPOOLED` |
 | `npm run db:generate` | Writes a new migration after a change to `src/db/schema.ts` |
 | `npm run env:check` | Checks the environment against `src/env/schema.ts`; prints names, never values |
 

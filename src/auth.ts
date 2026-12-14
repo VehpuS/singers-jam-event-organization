@@ -15,7 +15,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
   }),
   providers: [Google],
   session: { strategy: "database" },
-  pages: { signIn: "/sign-in" },
+  // Sign-in errors (cancelled, denied) come back to the sign-in page with ?error=.
+  pages: { signIn: "/sign-in", error: "/sign-in" },
   callbacks: {
     session({ session, user }) {
       session.user.id = user.id;

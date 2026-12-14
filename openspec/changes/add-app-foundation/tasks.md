@@ -44,8 +44,12 @@
   - Tokens from `openspec/mocks/mock.css` in `src/app/globals.css`; `next-themes` stores the choice in the browser; picker on the profile page.
 - [x] 4.5 Portrait and landscape layouts (side rail and two-column flow on landscape phones); no orientation lock in the manifest
   - `landscape-phone` Tailwind variant (landscape, at most 540px tall, under 1024px wide); `PageStack` flows sections into two columns there. Layout changes are CSS only, so rotating keeps scroll position and form input.
-- [ ] 4.6 Accessibility baseline: `field-line` token, 44px touch targets, native `<dialog>` sheets with Cancel, reduced motion; check each screen with an automated accessibility scan
-- [ ] 4.7 Shared empty, loading (skeleton) and error components per the states mock; admin tables stack into cards on narrow containers
+- [x] 4.6 Accessibility baseline: `field-line` token, 44px touch targets, native `<dialog>` sheets with Cancel, reduced motion; check each screen with an automated accessibility scan
+  - `SheetRow` (`src/components/ui/sheet.tsx`): a native modal `<dialog>` with a visible Cancel; Esc, the back gesture and backdrop taps close it and focus returns to its row. First use: the display name on the profile page. Animations run only under `prefers-reduced-motion: no-preference`; text follows the OS size setting (root font size 100%).
+  - `e2e/accessibility.spec.ts` (Playwright + axe, WCAG 2.2 AA tags) scans every screen in light and dark, on a portrait phone, a landscape phone and desktop, and checks width overflow, 44px touch targets, sheet Esc/focus return and reduced motion. Runs in CI against a production build and a throwaway Postgres.
+- [x] 4.7 Shared empty, loading (skeleton) and error components per the states mock; admin tables stack into cards on narrow containers
+  - `src/components/ui/states.tsx`: `EmptyState`, `ErrorBox`, `SkeletonList` (shown after 300 ms). Route-level `loading.tsx`, `error.tsx` and `not-found.tsx` use them; forms return what was typed so an error keeps the input. Sign-in errors come back to `/sign-in` with a one-line reason.
+  - `StackTable` (`src/components/ui/stack-table.tsx`): a table that becomes stacked cards below about 600px of container width (container query), with explicit table roles so screen readers keep the structure. First real use comes with the admin screens in add-event-setup.
 
 ## 5. Operations
 

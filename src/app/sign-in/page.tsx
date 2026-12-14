@@ -4,12 +4,15 @@ import { signIn } from "@/auth";
 import { GoogleButton } from "@/components/google-button";
 import { getCurrentUser } from "@/lib/session";
 import { safeReturnPath } from "@/lib/redirect";
+import { signInErrorMessage } from "@/lib/sign-in-errors";
+import { ErrorBox } from "@/components/ui/states";
 
 export const metadata: Metadata = { title: "Sign in" };
 
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   const params = await searchParams;
   const returnTo = safeReturnPath(params.callbackUrl);
+  const error = signInErrorMessage(params.error);
   if (await getCurrentUser()) redirect(returnTo);
 
   async function continueWithGoogle() {
@@ -35,6 +38,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
             Your account was deleted.
           </p>
         )}
+        {error && <ErrorBox title={error} />}
         <GoogleButton />
         <p className="px-1 text-center text-sm text-muted-foreground">
           We keep only your name, email and photo.

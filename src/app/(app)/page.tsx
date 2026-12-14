@@ -1,6 +1,7 @@
+import { CalendarDays } from "lucide-react";
 import { PageStack } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
-import { List, ListRow, SectionLabel } from "@/components/ui/list";
+import { EmptyState } from "@/components/ui/states";
 import { requireUser } from "@/lib/session";
 
 export default async function HomePage() {
@@ -10,15 +11,9 @@ export default async function HomePage() {
   return (
     <PageStack>
       <PageTitle title={firstName ? `Hi, ${firstName}` : "Hi"} subtitle="Your singer jams" />
-      <section>
-        <SectionLabel>Events</SectionLabel>
-        <List>
-          <ListRow
-            title="No events yet"
-            subtitle="When someone shares an invite link with you, the jam shows up here."
-          />
-        </List>
-      </section>
+      <EmptyState icon={CalendarDays} title="No events yet">
+        When someone shares an invite link with you, the jam shows up here.
+      </EmptyState>
     </PageStack>
   );
 }
