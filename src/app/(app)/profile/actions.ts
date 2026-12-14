@@ -10,16 +10,19 @@ import { cleanDisplayName, deleteAccount, updateDisplayName } from "@/lib/users"
 export interface FormState {
   error?: string;
   saved?: boolean;
+  /** What the user typed, so an error never throws their input away. */
+  value?: string;
 }
 
 export async function saveDisplayName(_prev: FormState, form: FormData): Promise<FormState> {
+  const value = String(form.get("name") ?? "");
   const user = await getCurrentUser();
-  if (!user) return { error: "Sign in again to save." };
-  const result = cleanDisplayName(String(form.get("name") ?? ""));
-  if ("error" in result) return { error: result.error };
+  if (!user) return { error: "Sign in again to save.", value };
+  const result = cleanDisplayName(value);
+  if ("error" in result) return { error: result.error, value };
   await updateDisplayName(getDb(), user.id, result.name);
   revalidatePath("/", "layout");
-  return { saved: true };
+  return { saved: true, value: result.name };
 }
 
 export async function signOutAction() {

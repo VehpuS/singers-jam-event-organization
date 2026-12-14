@@ -1,0 +1,121 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { TEST_SESSION_TOKEN } from "./fixtures";
+
+// The accessibility baseline (app-shell "Accessible controls"): every screen in
+// light and dark passes an axe WCAG 2.2 AA scan, fits the width, and gives
+// touch users 44px targets.
+
+const SIGNED_IN = ["/", "/profile", "/profile/delete"];
+const SIGNED_OUT = ["/sign-in", "/sign-in?error=AccessDenied", "/no-such-page"];
+
+async function signIn(page: Page, baseURL: string) {
+  await page
+    .context()
+    .addCookies([{ name: "authjs.session-token", value: TEST_SESSION_TOKEN, url: baseURL }]);
+}
+
+async function expectAccessible(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(
+    results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`),
+  ).toEqual([]);
+}
+
+async function expectFitsWidth(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+}
+
+async function expectTouchTargets(page: Page) {
+  const small = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [role=radio]")]
+      .filter((el) => el.offsetParent !== null && !el.closest("dialog:not([open])"))
+      .map((el) => ({ el, box: el.getBoundingClientRect() }))
+      .filter(({ box }) => box.width > 0 && (box.height < 44 || box.width < 44))
+      .map(({ el, box }) => `${el.tagName} "${el.textContent?.trim()}" ${box.width}x${box.height}`),
+  );
+  expect(small).toEqual([]);
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  test.describe(`${scheme} theme`, () => {
+    test.use({ colorScheme: scheme });
+
+    for (const path of SIGNED_OUT) {
+      test(`signed out ${path}`, async ({ page }) => {
+        await page.goto(path);
+        await expectAccessible(page);
+        await expectFitsWidth(page);
+        if (test.info().project.name !== "desktop") await expectTouchTargets(page);
+      });
+    }
+
+    for (const path of SIGNED_IN) {
+      test(`signed in ${path}`, async ({ page, baseURL }) => {
+        await signIn(page, baseURL!);
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        await expectAccessible(page);
+        await expectFitsWidth(page);
+        if (test.info().project.name !== "desktop") await expectTouchTargets(page);
+      });
+    }
+  });
+}
+
+test("the display name sheet closes with Esc and returns focus to its row", async ({
+  page,
+  baseURL,
+}) => {
+  await signIn(page, baseURL!);
+  await page.goto("/profile");
+  const row = page.getByRole("button", { name: /Display name/ });
+  await row.click();
+  const sheet = page.getByRole("dialog", { name: "Display name" });
+  await expect(sheet).toBeVisible();
+  await expectAccessible(page);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(row).toBeFocused();
+});
+
+test("the display name sheet keeps what was typed after an error, and closes on save", async ({
+  page,
+  baseURL,
+}) => {
+  await signIn(page, baseURL!);
+  await page.goto("/profile");
+  await page.getByRole("button", { name: /Display name/ }).click();
+  const input = page.getByRole("textbox", { name: "Display name" });
+  const tooLong = "x".repeat(61);
+  await input.evaluate((el: HTMLInputElement, v) => {
+    el.removeAttribute("maxlength");
+    el.value = v;
+  }, tooLong);
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText(/Keep it under 60 characters/)).toBeVisible();
+  await expect(input).toHaveValue(tooLong);
+
+  await input.fill("Noa Levi");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByRole("button", { name: /Display name/ })).toContainText("Noa Levi");
+});
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("the sheet appears without animation", async ({ page, baseURL }) => {
+    await signIn(page, baseURL!);
+    await page.goto("/profile");
+    await page.getByRole("button", { name: /Display name/ }).click();
+    const duration = await page
+      .getByRole("dialog")
+      .evaluate((el) => parseFloat(getComputedStyle(el).animationDuration) || 0);
+    expect(duration).toBeLessThan(0.01);
+  });
+});

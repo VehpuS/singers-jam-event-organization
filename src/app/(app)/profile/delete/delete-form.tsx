@@ -16,6 +16,8 @@ export function DeleteForm() {
         name="confirm"
         autoComplete="off"
         autoCapitalize="none"
+        key={state.value ?? ""}
+        defaultValue={state.value ?? ""}
         aria-invalid={state.error ? true : undefined}
         aria-describedby="confirm-error"
         className="min-h-11 rounded-lg border border-field-line bg-field px-3 text-base"

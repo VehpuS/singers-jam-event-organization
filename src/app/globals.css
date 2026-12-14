@@ -29,6 +29,7 @@
   --warn-soft: #fdf0d9;
   --bad: #b3261e;
   --bad-soft: #fbe6e4;
+  --bad-line: #f3c9c5;
   --neutral-soft: #eeedf0;
   --shadow: rgb(0 0 0 / 0.15);
   --radius: 12px;
@@ -53,6 +54,7 @@
   --warn-soft: #3a2c12;
   --bad: #ff8a80;
   --bad-soft: #3b1b1a;
+  --bad-line: #5c2b28;
   --neutral-soft: #2a2730;
   --shadow: rgb(0 0 0 / 0.5);
 }
@@ -76,6 +78,7 @@
   --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
+  --color-bad-line: var(--bad-line);
   --color-neutral-soft: var(--neutral-soft);
   --color-shadow: var(--shadow);
   --radius-lg: var(--radius);
@@ -88,16 +91,65 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    /* Respect the user's text size setting rather than fixing 16px. */
+    font-size: 100%;
   }
   body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.4;
   }
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+}
+
+/* Motion: sheets slide up and skeletons shimmer only when the device allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-anim[open] {
+    animation: sheet-up 0.25s ease-out;
+  }
+  .skel {
+    background-size: 200% 100%;
+    animation: skel 1.4s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes skel {
+  to {
+    background-position: -200% 0;
+  }
+}
+/* Loading placeholders appear only after 300 ms, so quick loads don't flash. */
+@keyframes appear-late {
+  to {
+    visibility: visible;
+  }
+}
+.appear-late {
+  visibility: hidden;
+  animation: appear-late 0s 300ms forwards;
+}
+.skel {
+  background: linear-gradient(90deg, var(--neutral-soft), var(--border), var(--neutral-soft));
+  border-radius: 6px;
+  height: 12px;
 }

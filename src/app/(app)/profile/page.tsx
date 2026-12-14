@@ -4,6 +4,7 @@ import { PageTitle } from "@/components/page-title";
 import { ThemePicker } from "@/components/theme-picker";
 import { Button } from "@/components/ui/button";
 import { List, ListRow, SectionLabel } from "@/components/ui/list";
+import { SheetRow } from "@/components/ui/sheet";
 import { requireUser } from "@/lib/session";
 import { signOutAction } from "./actions";
 import { NameForm } from "./name-form";
@@ -18,7 +19,11 @@ export default async function ProfilePage() {
       <PageTitle title="Profile" subtitle="Signed in with Google" />
       <section>
         <SectionLabel>You</SectionLabel>
-        <NameForm name={user.name ?? ""} />
+        <List>
+          <SheetRow title="Display name" value={user.name ?? "Not set"}>
+            <NameForm name={user.name ?? ""} />
+          </SheetRow>
+        </List>
       </section>
       <section>
         <SectionLabel>Theme on this device</SectionLabel>
