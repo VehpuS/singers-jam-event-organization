@@ -61,7 +61,7 @@ export function StackTable<Row>({ caption, columns, rows, rowKey }: StackTablePr
                   className={cn(
                     "border-b border-border px-2.5 py-2 align-top",
                     c.numeric && "text-right tabular-nums",
-                    "@max-[37.5rem]:flex @max-[37.5rem]:justify-between @max-[37.5rem]:gap-3 @max-[37.5rem]:border-0 @max-[37.5rem]:px-0 @max-[37.5rem]:py-1 @max-[37.5rem]:text-right",
+                    "@max-[37.5rem]:flex @max-[37.5rem]:empty:hidden @max-[37.5rem]:justify-between @max-[37.5rem]:gap-3 @max-[37.5rem]:border-0 @max-[37.5rem]:px-0 @max-[37.5rem]:py-1 @max-[37.5rem]:text-right",
                     "@max-[37.5rem]:before:text-left @max-[37.5rem]:before:text-muted-foreground @max-[37.5rem]:before:content-[attr(data-label)]",
                   )}
                 >
