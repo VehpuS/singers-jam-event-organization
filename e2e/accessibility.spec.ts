@@ -1,12 +1,23 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { TEST_SESSION_TOKEN } from "./fixtures";
+import { TEST_EVENT, TEST_SESSION_TOKEN } from "./fixtures";
 
 // The accessibility baseline (app-shell "Accessible controls"): every screen in
 // light and dark passes an axe WCAG 2.2 AA scan, fits the width, and gives
 // touch users 44px targets.
 
-const SIGNED_IN = ["/", "/profile", "/profile/delete"];
+const E = `/events/${TEST_EVENT.id}`;
+const SIGNED_IN = [
+  "/",
+  "/profile",
+  "/profile/delete",
+  "/events/new",
+  E,
+  `${E}/times`,
+  `${E}/admin`,
+  `${E}/admin/attendees`,
+  "/i/no-longer-valid-link",
+];
 const SIGNED_OUT = ["/sign-in", "/sign-in?error=AccessDenied", "/no-such-page"];
 
 async function signIn(page: Page, baseURL: string) {
@@ -35,7 +46,15 @@ async function expectTouchTargets(page: Page) {
   const small = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [role=radio]")]
       .filter((el) => el.offsetParent !== null && !el.closest("dialog:not([open])"))
-      .map((el) => ({ el, box: el.getBoundingClientRect() }))
+      // A checkbox or radio inside a label is tapped through its label.
+      .map((el) => ({
+        el,
+        box: ((el as HTMLInputElement).type === "checkbox" ||
+        (el as HTMLInputElement).type === "radio"
+          ? (el.closest("label") ?? el)
+          : el
+        ).getBoundingClientRect(),
+      }))
       .filter(({ box }) => box.width > 0 && (box.height < 44 || box.width < 44))
       .map(({ el, box }) => `${el.tagName} "${el.textContent?.trim()}" ${box.width}x${box.height}`),
   );
