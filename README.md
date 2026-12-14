@@ -6,7 +6,7 @@ The organizer sets a theme, singers suggest songs and claim the parts they want 
 
 ## Status
 
-Building v1. The first change, `add-app-foundation` (sign-in, profile, permissions, app shell, backups), is implemented; the rest are still plans. The plan lives in [`openspec/`](openspec/) as [OpenSpec](https://github.com/Fission-AI/OpenSpec) change proposals, one per v1 feature area. v1 targets one in-house jam of about 15 singers.
+Building v1. `add-app-foundation` (sign-in, profile, permissions, app shell, backups) and `add-event-setup` (events, invite links, RSVPs, times) are implemented; the rest are still plans. The plan lives in [`openspec/`](openspec/) as [OpenSpec](https://github.com/Fission-AI/OpenSpec) change proposals, one per v1 feature area. v1 targets one in-house jam of about 15 singers.
 
 ## Plan at a glance
 

@@ -30,6 +30,13 @@ One organizer creates one event. Singers arrive through a shared link (likely po
 - **Invite link** is an unguessable token; anyone signed in who opens it becomes an attendee. The admin can revoke and regenerate it.
 - **Availability window** (arrival, leave) is optional and only visible to the admin; other singers see "whole jam" or "leaves early".
 
+Implementation notes (2026-12-14):
+
+- **Time zone:** an event stores its date and times as wall-clock values plus an IANA time zone (taken from the organizer's device when the event is created), so "19:00" means 19:00 at the venue whatever the singer's phone says. Deadline instants are computed from those values, daylight saving included.
+- **Status on read:** `status` holds what the admin set; an `open` event reads as `locked` once its lock deadline passes. Lock now, start and end write the status directly.
+- **Access:** event pages answer 404 to anyone who is neither the admin nor an attendee, so the existence of an event isn't revealed.
+- **Times equal to the start or end** are stored as "no time", so "whole evening" stays the default.
+
 ## Risks / Trade-offs
 
 - A leaked invite link lets strangers join → admin can regenerate the link and remove attendees.
