@@ -1,8 +1,12 @@
 /** Applies pending migrations in ./drizzle using the direct (unpooled) connection. */
 import nextEnv from "@next/env";
-import { Pool } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-serverless";
-import { migrate } from "drizzle-orm/neon-serverless/migrator";
+import { Pool as NeonPool } from "@neondatabase/serverless";
+import { drizzle as drizzleNeon } from "drizzle-orm/neon-serverless";
+import { migrate as migrateNeon } from "drizzle-orm/neon-serverless/migrator";
+import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
+import { migrate as migratePg } from "drizzle-orm/node-postgres/migrator";
+import pg from "pg";
+import { isLocalDatabase } from "../src/db/local";
 
 nextEnv.loadEnvConfig(process.cwd());
 
@@ -12,7 +16,14 @@ if (!url) {
   process.exit(1);
 }
 
-const pool = new Pool({ connectionString: url });
-await migrate(drizzle({ client: pool }), { migrationsFolder: "./drizzle" });
-await pool.end();
+const migrationsFolder = "./drizzle";
+if (isLocalDatabase(url)) {
+  const pool = new pg.Pool({ connectionString: url });
+  await migratePg(drizzlePg({ client: pool }), { migrationsFolder });
+  await pool.end();
+} else {
+  const pool = new NeonPool({ connectionString: url });
+  await migrateNeon(drizzleNeon({ client: pool }), { migrationsFolder });
+  await pool.end();
+}
 console.log("Migrations applied.");
