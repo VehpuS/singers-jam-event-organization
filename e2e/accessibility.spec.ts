@@ -1,12 +1,23 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { TEST_SESSION_TOKEN } from "./fixtures";
+import { TEST_EVENT, TEST_SESSION_TOKEN } from "./fixtures";
 
 // The accessibility baseline (app-shell "Accessible controls"): every screen in
 // light and dark passes an axe WCAG 2.2 AA scan, fits the width, and gives
 // touch users 44px targets.
 
-const SIGNED_IN = ["/", "/profile", "/profile/delete"];
+const E = `/events/${TEST_EVENT.id}`;
+const SIGNED_IN = [
+  "/",
+  "/profile",
+  "/profile/delete",
+  "/events/new",
+  E,
+  `${E}/times`,
+  `${E}/admin`,
+  `${E}/admin/attendees`,
+  "/i/no-longer-valid-link",
+];
 const SIGNED_OUT = ["/sign-in", "/sign-in?error=AccessDenied", "/no-such-page"];
 
 async function signIn(page: Page, baseURL: string) {
@@ -34,8 +45,22 @@ async function expectFitsWidth(page: Page) {
 async function expectTouchTargets(page: Page) {
   const small = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("a, button, input, select, textarea, [role=radio]")]
-      .filter((el) => el.offsetParent !== null && !el.closest("dialog:not([open])"))
-      .map((el) => ({ el, box: el.getBoundingClientRect() }))
+      // Skip hidden helpers, such as React Aria's aria-hidden autofill input.
+      .filter(
+        (el) =>
+          el.offsetParent !== null &&
+          !el.closest("dialog:not([open])") &&
+          !el.closest('[aria-hidden="true"]'),
+      )
+      // A checkbox or radio inside a label is tapped through its label.
+      .map((el) => ({
+        el,
+        box: ((el as HTMLInputElement).type === "checkbox" ||
+        (el as HTMLInputElement).type === "radio"
+          ? (el.closest("label") ?? el)
+          : el
+        ).getBoundingClientRect(),
+      }))
       .filter(({ box }) => box.width > 0 && (box.height < 44 || box.width < 44))
       .map(({ el, box }) => `${el.tagName} "${el.textContent?.trim()}" ${box.width}x${box.height}`),
   );
@@ -59,6 +84,8 @@ for (const scheme of ["light", "dark"] as const) {
       test(`signed in ${path}`, async ({ page, baseURL }) => {
         await signIn(page, baseURL!);
         await page.goto(path);
+        // The sign-in page also has an h1, so make sure the session was accepted.
+        expect(new URL(page.url()).pathname).not.toBe("/sign-in");
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expectAccessible(page);
         await expectFitsWidth(page);
@@ -67,6 +94,40 @@ for (const scheme of ["light", "dark"] as const) {
     }
   });
 }
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the event form's help panels open and pass in ${scheme}`, async ({ page, baseURL }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await signIn(page, baseURL!);
+    await page.goto("/events/new");
+    await page.getByText("How a singer jam works").click();
+    for (const name of ["About theme", "About time plan", "About deadlines"]) {
+      const button = page.getByRole("button", { name });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+    }
+    await expect(page.getByText("ask them, privately, to reveal it")).toBeVisible();
+    await expectAccessible(page);
+    await expectFitsWidth(page);
+    if (test.info().project.name !== "desktop") await expectTouchTargets(page);
+    await page.getByRole("button", { name: "About theme" }).click();
+    await expect(page.getByText(/gives the playlist a shape/)).toBeHidden();
+  });
+}
+
+test("the date field's calendar opens, passes, and sets the date", async ({ page, baseURL }) => {
+  await signIn(page, baseURL!);
+  await page.goto("/events/new");
+  await page.getByRole("button", { name: "Open calendar" }).click();
+  const calendar = page.getByRole("dialog", { name: "Choose date" });
+  await expect(calendar).toBeVisible();
+  await expectAccessible(page);
+  await expectFitsWidth(page);
+  // Day 15 of the month the calendar opened on.
+  await calendar.getByRole("button", { name: /15/ }).first().click();
+  await expect(calendar).toBeHidden();
+  await expect(page.locator('input[name="date"]')).toHaveValue(/^\d{4}-\d{2}-15$/);
+});
 
 test("the display name sheet closes with Esc and returns focus to its row", async ({
   page,

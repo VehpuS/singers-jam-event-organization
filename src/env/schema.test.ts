@@ -118,7 +118,17 @@ describe("optional variables", () => {
     expect(
       checkEnv({ ...VALID, AUTH_REDIRECT_PROXY_URL: "http://insecure.example/api/auth" }),
     ).toEqual([
-      { name: "AUTH_REDIRECT_PROXY_URL", problem: "must be a URL starting with https://" },
+      {
+        name: "AUTH_REDIRECT_PROXY_URL",
+        problem:
+          "must be a URL starting with https:// (for example https://<production domain>/api/auth)",
+      },
+    ]);
+    expect(checkEnv({ ...VALID, AUTH_REDIRECT_PROXY_URL: "jam.example/api/auth" })).toEqual([
+      {
+        name: "AUTH_REDIRECT_PROXY_URL",
+        problem: "is not a valid URL (for example https://<production domain>/api/auth)",
+      },
     ]);
     expect(checkEnv({ ...VALID, AUTH_REDIRECT_PROXY_URL: "https://jam.example/api/auth" })).toEqual(
       [],

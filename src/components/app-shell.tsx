@@ -21,9 +21,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
  * Vertical flow of a page's sections. On a landscape phone the sections flow
  * into two columns, because the screen is short and wide.
  */
-export function PageStack({ children }: { children: React.ReactNode }) {
+export function PageStack({
+  children,
+  flow = true,
+}: {
+  children: React.ReactNode;
+  /** False for pages built around one wide form, which lays out its own columns. */
+  flow?: boolean;
+}) {
   return (
-    <div className="flex flex-col gap-[22px] landscape-phone:block landscape-phone:columns-2 landscape-phone:gap-4 landscape-phone:*:mb-4 landscape-phone:*:break-inside-avoid">
+    <div
+      className={
+        flow
+          ? "flex flex-col gap-[22px] landscape-phone:block landscape-phone:columns-2 landscape-phone:gap-4 landscape-phone:*:mb-4 landscape-phone:*:break-inside-avoid"
+          : "flex flex-col gap-[22px]"
+      }
+    >
       {children}
     </div>
   );

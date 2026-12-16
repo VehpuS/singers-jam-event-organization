@@ -9,7 +9,7 @@
 
 - [ ] 2.1 Apply form with co-performer picker and surprise flag
 - [ ] 2.2 Admin review list, approve/decline and ordering with overrun warning
-- [ ] 2.3 Waive-surprise request and performer answer
+- [ ] 2.3 Reveal request to a surprise act, and the performers' answer
 
 ## 3. Checks
 

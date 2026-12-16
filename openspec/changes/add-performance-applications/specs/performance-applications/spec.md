@@ -38,9 +38,9 @@ The system SHALL show a surprise act's title and performers as "Surprise!" to ev
 - **WHEN** an attendee who is not a performer views a surprise act
 - **THEN** they see "Surprise!" instead of its title and performers
 
-### Requirement: Waive-surprise request
-The system SHALL let the admin send a private request to a surprise act's performers to waive the surprise, and SHALL leave the decision to the performers.
+### Requirement: Surprise reveal request
+The system SHALL let the admin send a private request to a surprise act's performers to reveal their act, and SHALL leave the decision to the performers.
 
 #### Scenario: Performers decline
-- **WHEN** the performers decline a waive request
+- **WHEN** the performers decline a reveal request
 - **THEN** the act stays a surprise and the admin sees the answer

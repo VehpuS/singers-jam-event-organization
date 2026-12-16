@@ -14,7 +14,12 @@ export type EnvKind =
   /** Any non-empty text. */
   | { type: "string"; minLength?: number; pattern?: RegExp; patternHint?: string }
   /** A URL whose protocol is one of `protocols`. */
-  | { type: "url"; protocols: readonly string[] };
+  | {
+      type: "url";
+      protocols: readonly string[];
+      /** A sample value shown when the check fails, e.g. `https://<domain>/api/auth`. */
+      example?: string;
+    };
 
 export interface EnvVarSpec {
   /** First segment of the name (after any `NEXT_PUBLIC_`), e.g. `AUTH`. */
@@ -71,7 +76,7 @@ export const ENV_SCHEMA = {
     service: "AUTH",
     description:
       "Optional. The production site's auth URL (https://<production domain>/api/auth). Lets preview deployments sign in with Google through production, since Google only accepts listed redirect URIs. Set it for Preview and Production.",
-    kind: { type: "url", protocols: ["https:"] },
+    kind: { type: "url", protocols: ["https:"], example: "https://<production domain>/api/auth" },
     secret: false,
     browserSafe: false,
     required: false,

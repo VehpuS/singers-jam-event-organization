@@ -10,14 +10,22 @@ interface EmptyStateProps {
   children: React.ReactNode;
   /** The next step: a link or button. */
   action?: React.ReactNode;
+  /** h1 when the empty state is the whole page. */
+  as?: "h1" | "h2";
 }
 
 /** Says why something is empty and offers the next step. */
-export function EmptyState({ icon: Icon, title, children, action }: EmptyStateProps) {
+export function EmptyState({
+  icon: Icon,
+  title,
+  children,
+  action,
+  as: Heading = "h2",
+}: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center gap-2.5 px-4 py-7 text-center">
       {Icon && <Icon aria-hidden className="size-9 text-muted-foreground" strokeWidth={1.5} />}
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <Heading className="text-lg font-semibold">{title}</Heading>
       <div className="max-w-xs text-[0.9375rem] text-muted-foreground">{children}</div>
       {action && <div className="mt-1">{action}</div>}
     </div>

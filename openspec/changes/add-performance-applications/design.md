@@ -17,7 +17,7 @@ A handful of acts per event. The performance segment defaults to 30 minutes.
 
 - **Statuses:** applied → approved or declined; withdrawn by performers at any time before live.
 - **Group acts:** the applicant adds other attendees as co-performers; all performers own the application.
-- **Surprise:** title and performers show as "Surprise!" to everyone except the admin and the performers. A waive request is a private message to the performers with accept/decline; default deadline 2 days before the event.
+- **Surprise:** title and performers show as "Surprise!" to everyone except the admin and the performers. A reveal request is a private message to the performers with accept/decline; default deadline 2 days before the event.
 - **Applications close** with the lock deadline by default (configurable in `event-management`).
 - **Overrun warning** when approved durations exceed the segment duration.
 
