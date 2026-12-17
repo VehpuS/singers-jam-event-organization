@@ -4,10 +4,13 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { segment: "", label: "Setup" },
   { segment: "/attendees", label: "Attendees" },
+  { segment: "/songs", label: "Songs" },
 ] as const;
 
+type Segment = (typeof ITEMS)[number]["segment"];
+
 /** Tabs between the admin pages of one event. */
-export function AdminNav({ eventId, current }: { eventId: string; current: "" | "/attendees" }) {
+export function AdminNav({ eventId, current }: { eventId: string; current: Segment }) {
   return (
     <nav aria-label="Event admin" className="flex gap-1 rounded-[10px] bg-neutral-soft p-[3px]">
       {ITEMS.map((item) => (

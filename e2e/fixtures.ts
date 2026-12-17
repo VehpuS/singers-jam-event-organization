@@ -9,3 +9,10 @@ export const TEST_EVENT = {
   id: "00000000-0000-4000-8000-000000000001",
   inviteToken: "e2e-invite-token",
 };
+
+/** Songs in the test event: one accepted (with parts and a claim), one waiting, one rejected. */
+export const TEST_SONGS = {
+  accepted: { id: "00000000-0000-4000-8000-0000000000a1", title: "A Heart Full of Love" },
+  waiting: { id: "00000000-0000-4000-8000-0000000000a2", title: "Confrontation" },
+  rejected: { id: "00000000-0000-4000-8000-0000000000a3", title: "Defying Gravity" },
+};

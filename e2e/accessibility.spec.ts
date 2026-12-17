@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { TEST_EVENT, TEST_SESSION_TOKEN } from "./fixtures";
+import { TEST_EVENT, TEST_SESSION_TOKEN, TEST_SONGS } from "./fixtures";
 
 // The accessibility baseline (app-shell "Accessible controls"): every screen in
 // light and dark passes an axe WCAG 2.2 AA scan, fits the width, and gives
@@ -16,6 +16,16 @@ const SIGNED_IN = [
   `${E}/times`,
   `${E}/admin`,
   `${E}/admin/attendees`,
+  `${E}/admin/songs`,
+  `${E}/songs`,
+  `${E}/songs?view=mine`,
+  `${E}/songs?view=open`,
+  `${E}/songs/${TEST_SONGS.accepted.id}`,
+  `${E}/songs/${TEST_SONGS.waiting.id}`,
+  `${E}/songs/suggest?q=love`,
+  `${E}/songs/new?title=What%20Is%20This%20Feeling`,
+  `/songs/${TEST_SONGS.accepted.id}?event=${TEST_EVENT.id}`,
+  `/songs/${TEST_SONGS.accepted.id}/edit`,
   "/i/no-longer-valid-link",
 ];
 const SIGNED_OUT = ["/sign-in", "/sign-in?error=AccessDenied", "/no-such-page"];
