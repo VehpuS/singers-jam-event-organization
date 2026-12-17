@@ -1,4 +1,4 @@
-import { ENV_SCHEMA, type EnvKind, type EnvName } from "./schema";
+import { ENV_SCHEMA, type EnvKind, type EnvName, type EnvVarSpec } from "./schema";
 
 /** One problem with one variable. Carries the name, never the value. */
 export interface EnvProblem {
@@ -54,6 +54,23 @@ export function checkEnv(env: EnvSource = process.env): EnvProblem[] {
     }
     const problem = kindProblem(value, spec.kind);
     if (problem) problems.push({ name, problem });
+  }
+  // A group (such as storage) works only when all of it is set.
+  const groups = new Map<string, EnvName[]>();
+  for (const [name, spec] of Object.entries(ENV_SCHEMA) as [EnvName, EnvVarSpec][]) {
+    if (spec.group) groups.set(spec.group, [...(groups.get(spec.group) ?? []), name]);
+  }
+  for (const names of groups.values()) {
+    const set = names.filter((n) => (env[n] ?? "").trim() !== "");
+    if (set.length === 0 || set.length === names.length) continue;
+    for (const name of names) {
+      if (!set.includes(name)) {
+        problems.push({
+          name,
+          problem: `is missing; set it with ${set.join(", ")} or remove those`,
+        });
+      }
+    }
   }
   return problems;
 }

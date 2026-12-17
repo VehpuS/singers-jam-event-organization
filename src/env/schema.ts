@@ -33,6 +33,8 @@ export interface EnvVarSpec {
   browserSafe: boolean;
   /** False when the app works without it. Defaults to true. */
   required?: boolean;
+  /** Optional variables that only work together: set all of a group or none. */
+  group?: string;
 }
 
 /** Names fixed by the Neon and Auth.js integrations; they must keep these exact names. */
@@ -94,6 +96,62 @@ export const ENV_SCHEMA = {
     kind: postgres,
     secret: true,
     browserSafe: false,
+  },
+  // Neon Object Storage (S3-compatible) for sheet music uploads. Neon issues
+  // these standard AWS names (`neon env pull`); the app works without them and
+  // then offers links only.
+  AWS_ACCESS_KEY_ID: {
+    service: "AWS",
+    description: "Optional. Neon Object Storage access key id, for sheet music uploads.",
+    kind: { type: "string", minLength: 8 },
+    secret: true,
+    browserSafe: false,
+    required: false,
+    group: "storage",
+  },
+  AWS_SECRET_ACCESS_KEY: {
+    service: "AWS",
+    description: "Optional. Neon Object Storage secret access key.",
+    kind: { type: "string", minLength: 16 },
+    secret: true,
+    browserSafe: false,
+    required: false,
+    group: "storage",
+  },
+  AWS_ENDPOINT_URL_S3: {
+    service: "AWS",
+    description: "Optional. The branch's Neon Object Storage S3 endpoint.",
+    kind: { type: "url", protocols: ["https:"] },
+    secret: false,
+    browserSafe: false,
+    required: false,
+    group: "storage",
+  },
+  AWS_REGION: {
+    service: "AWS",
+    description: "Optional. Neon Object Storage region, such as us-east-2.",
+    kind: {
+      type: "string",
+      pattern: /^[a-z]{2}(-[a-z]+)+-\d$/,
+      patternHint: "a region such as us-east-2",
+    },
+    secret: false,
+    browserSafe: false,
+    required: false,
+    group: "storage",
+  },
+  AWS_S3_BUCKET: {
+    service: "AWS",
+    description: "Optional. Name of the Neon Object Storage bucket for sheet music.",
+    kind: {
+      type: "string",
+      pattern: /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/,
+      patternHint: "a bucket name in lowercase letters, digits, dots and dashes",
+    },
+    secret: false,
+    browserSafe: false,
+    required: false,
+    group: "storage",
   },
 } as const satisfies Record<string, EnvVarSpec>;
 

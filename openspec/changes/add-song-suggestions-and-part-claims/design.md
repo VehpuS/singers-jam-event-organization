@@ -24,6 +24,14 @@ About 15 singers, tens of songs. Songs and materials outlive the event (wiki-sty
 - **Lyrics** are stored as plain text on the song (pasted by anyone, wiki-style) so the shared screen and phones can show them. A lyrics link also counts. The app is private and invite-only, so no extra copyright handling is needed.
 - **Claim levels:** "want to sing" and "willing to cover". Claims and their levels are visible to every attendee so people can fill gaps.
 
+Implementation notes (2026-12-17):
+
+- **Suggester's own part:** a singer picks the part they'll sing while suggesting a new song, and that claim is saved with the suggestion. Other claims wait until the song is accepted.
+- **Review:** the admin reviews while the event is a draft or open. A rejected song can still be accepted later; an accepted one stays accepted.
+- **Library edits:** any signed-in user edits songs; anyone who organizes an event may restore an earlier version (the library is shared across events). A material can be removed only by the person who added it.
+- **Uploads** go straight from the browser to the bucket with a presigned POST, because Vercel functions accept at most 4.5 MB per request. The storage variables are optional; without them the app offers links only. See `docs/operations/file-storage.md`.
+- **Completeness:** a reference recording can be an audio or a video link; the tracks check needs at least one required part, each with a rehearsal track.
+
 ## Risks / Trade-offs
 
 - Wiki-style editing could be abused → edit history and admin revert (from `add-app-foundation`).

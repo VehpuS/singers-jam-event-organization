@@ -6,7 +6,7 @@ The organizer sets a theme, singers suggest songs and claim the parts they want 
 
 ## Status
 
-Building v1. `add-app-foundation` (sign-in, profile, permissions, app shell, backups) and `add-event-setup` (events, invite links, RSVPs, times) are implemented; the rest are still plans. The plan lives in [`openspec/`](openspec/) as [OpenSpec](https://github.com/Fission-AI/OpenSpec) change proposals, one per v1 feature area. v1 targets one in-house jam of about 15 singers.
+Building v1. `add-app-foundation` (sign-in, profile, permissions, app shell, backups), `add-event-setup` (events, invite links, RSVPs, times) and `add-song-suggestions-and-part-claims` (song library, suggestions and review, part claims, materials) are implemented; the rest are still plans. The plan lives in [`openspec/`](openspec/) as [OpenSpec](https://github.com/Fission-AI/OpenSpec) change proposals, one per v1 feature area. v1 targets one in-house jam of about 15 singers.
 
 ## Plan at a glance
 
@@ -90,8 +90,9 @@ Every variable is defined in [`src/env/schema.ts`](src/env/schema.ts) with its t
 | `AUTH_REDIRECT_PROXY_URL` | Optional: `https://<production domain>/api/auth`, so preview deployments sign in with Google through production |
 | `DATABASE_URL` | Neon pooled connection, used by the app |
 | `DATABASE_URL_UNPOOLED` | Neon direct connection, used for migrations and backups |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, `AWS_S3_BUCKET` | Optional, all or none: Neon Object Storage for sheet music uploads (the first four are the names Neon issues). Without them the app offers links only |
 
-Backups: see [docs/operations/backup-and-restore.md](docs/operations/backup-and-restore.md).
+Backups: see [docs/operations/backup-and-restore.md](docs/operations/backup-and-restore.md). File uploads: see [docs/operations/file-storage.md](docs/operations/file-storage.md).
 
 ## Working with OpenSpec
 

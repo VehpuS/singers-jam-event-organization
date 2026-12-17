@@ -56,8 +56,15 @@ export default async function EventHomePage({ params }: PageProps<"/events/[even
         <SectionLabel>{open ? "Open now" : "Dates"}</SectionLabel>
         <List>
           <ListRow
-            title="Song suggestions and part claims"
-            subtitle={open ? `Open until ${day(d.lock)}` : `Closed ${day(d.lock)}`}
+            title="Songs and parts"
+            subtitle={
+              open
+                ? `Suggest songs and claim parts until ${day(d.lock)}`
+                : status === "draft"
+                  ? `Seed songs for the theme · closes ${day(d.lock)}`
+                  : `Closed ${day(d.lock)}`
+            }
+            href={`/events/${eventId}/songs`}
           />
           <ListRow
             title="Applications to perform"

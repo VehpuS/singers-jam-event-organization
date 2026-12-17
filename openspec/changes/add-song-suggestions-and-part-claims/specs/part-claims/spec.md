@@ -17,6 +17,10 @@ The system SHALL let attendees claim one or more parts on accepted event songs w
 - **WHEN** an attendee tries to claim a part on a song that is still only suggested
 - **THEN** the claim is refused until the song is accepted
 
+#### Scenario: Suggester's own part
+- **WHEN** a singer suggests a new song and marks the part they will sing
+- **THEN** their claim on that part is saved with the suggestion
+
 ### Requirement: Shared parts
 The system SHALL allow several attendees to claim the same part and one attendee to claim parts on many songs.
 

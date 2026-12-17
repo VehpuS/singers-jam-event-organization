@@ -68,7 +68,7 @@ describe("checkEnv", () => {
 
   it("reports each missing variable by name", () => {
     expect(checkEnv({}).map((p) => p.name)).toEqual(
-      ENV_NAMES.filter((n) => n !== "AUTH_REDIRECT_PROXY_URL"),
+      ENV_NAMES.filter((n) => !("required" in ENV_SCHEMA[n] && ENV_SCHEMA[n].required === false)),
     );
     expect(checkEnv({ ...VALID, AUTH_SECRET: "  " })).toEqual([
       { name: "AUTH_SECRET", problem: "is missing" },
@@ -113,6 +113,22 @@ describe.runIf(process.env.VERCEL || process.env.ENV_CHECK)("this environment", 
 });
 
 describe("optional variables", () => {
+  const STORAGE = {
+    AWS_ACCESS_KEY_ID: "neon-access-key",
+    AWS_SECRET_ACCESS_KEY: "neon-secret-access-key-value",
+    AWS_ENDPOINT_URL_S3: "https://storage.example.neon.tech",
+    AWS_REGION: "us-east-2",
+    AWS_S3_BUCKET: "sheet-music",
+  };
+
+  it("accepts storage set in full or not at all, and names what a partial set lacks", () => {
+    expect(checkEnv(VALID)).toEqual([]);
+    expect(checkEnv({ ...VALID, ...STORAGE })).toEqual([]);
+    const partial: Partial<typeof STORAGE> = { ...STORAGE };
+    delete partial.AWS_S3_BUCKET;
+    expect(checkEnv({ ...VALID, ...partial }).map((p) => p.name)).toEqual(["AWS_S3_BUCKET"]);
+  });
+
   it("allows AUTH_REDIRECT_PROXY_URL to be absent, but checks it when set", () => {
     expect(checkEnv(VALID)).toEqual([]);
     expect(
