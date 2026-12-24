@@ -1,32 +1,25 @@
-# Scope Discipline
+# Scope discipline
 
-Keep design work visually focused unless the user expands the scope.
+Keep design work visual unless the user widens the scope.
 
 ## Touch
 
-- card, dialog, and layout styling
-- spacing, typography, and alignment
+- shell, card and dialog styling
+- spacing, typography and alignment
 - icon and label treatments
-- dialog and drawer presentation polish
-- accessible labels, hints, and contrast fixes
+- accessible names, hints and contrast fixes
 - low-risk copy tightening for clarity
 
-## Do Not Touch
+## Do not touch
 
-- database schema, Drizzle models, or server actions unless the visual design truly requires new UI state
-- the playlist recommender and coverage / participation calculations
-- Auth.js sign-in behavior
-- notification sending rules (nothing sends without the admin's tap)
-- live-show sync logic
+The paths in the design context's **Out of scope for design work** list. Typical entries: parsing and file formats, domain logic and its pinned tests, the data layer, audio or rendering engines, the build and deploy pipeline.
 
-## Decision Tree
+## Decision tree
 
-- If the improvement is purely visual, proceed.
-- If it needs one new view prop or local UI state, proceed and note it.
-- If it changes navigation, persistence, permissions, or what other singers can see, stop and confirm scope.
+- Purely visual: proceed.
+- Needs one new view prop or local UI state: proceed and note it.
+- Changes data inputs, domain behavior, file formats, saved data or what a control does: stop and confirm scope.
 
-## Ask Before Proceeding
+## Asking
 
-Use this when the design implies a product decision:
-
-"I noticed the current UI would need a behavior change to support this design cleanly. Before I design for that, do you want the scope to include [specific behavior change]?"
+When a design implies a product decision, ask before designing for it: "This design would need [specific behavior change]. Should the scope include it?"

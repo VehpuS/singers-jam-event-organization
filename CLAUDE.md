@@ -6,7 +6,7 @@ The repo-wide workflow policy is written for any coding agent in [AGENTS.md](AGE
 
 @AGENTS.md
 
-When working on a change under `openspec/changes/`, [openspec/changes/CLAUDE.md](openspec/changes/CLAUDE.md) adds the deliberate, one-subtask-at-a-time execution loop.
+When working on a change under `openspec/changes/`, [openspec/changes/CLAUDE.md](openspec/changes/CLAUDE.md) adds the execution loop: batches of related subtasks, one commit each, with checkpoints only when asked.
 
 ## Commands
 

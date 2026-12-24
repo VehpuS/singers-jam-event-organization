@@ -1,12 +1,14 @@
 ---
 name: laws-of-ux
-description: "Apply practical UX heuristics from Laws of UX to singer jam app screens, audits and implementation decisions. USE WHEN requests mention usability, clarity, decision fatigue, hierarchy, grouping, touch targets, discoverability, flow friction, or references to lawsofux.com. TRIGGERS: 'laws of ux', 'lawsofux', 'Hick', 'Fitts', 'Jakob', 'Miller', 'cognitive load', 'choice overload', 'make this easier', 'simplify this UI'."
+description: "Turn broad UX feedback into concrete, testable UI changes with the Laws of UX (lawsofux.com). Use when requests mention usability, clarity, decision fatigue, hierarchy, grouping, touch targets, discoverability, flow friction, cognitive load or choice overload, name a law (Hick, Fitts, Jakob, Miller, Tesler, Doherty), or ask to make a screen easier or simpler."
+metadata:
+  version: "1.0.0"
+  source: https://github.com/VehpuS/skills
 ---
 
-# Laws of UX (Singer Jam App)
+# Laws of UX
 
-Use this skill to turn broad UX feedback into concrete, testable UI decisions in the
-singer jam web app (admin, participant, live screen and live phone modes).
+Adapted from the `laws-of-ux` skills of choir-lms, singing-synthesis and the singer jam app, which differed only in the app they named. The app's users, main tasks and surfaces come from the project's design context (see `design-context`).
 
 Primary goal: reduce user effort while preserving existing product behavior
 unless the user explicitly asks for behavior changes.
@@ -27,8 +29,7 @@ Do not change domain logic by default.
 
 1. Identify the active user task.
 
-- Example tasks: suggest a song, claim a part, apply to perform, review the
-  proposed playlist, follow the run of show live, recover from errors.
+- Take the main tasks from the design context's **Product and users** section, most frequent first.
 
 2. Pick 3 to 5 relevant laws only.
 
@@ -41,16 +42,19 @@ Do not change domain logic by default.
 - `Law signal`: which law explains the friction.
 - `Change`: one concrete UI edit.
 - `Expected effect`: what improves for users.
-- `Validation`: how to check it (typecheck/tests/manual path).
+- `Validation`: how to check it (tests, browser test, manual path).
 
-4. Ship the smallest coherent slice first.
+4. Show it before building it.
+
+- For a change to layout or hierarchy, draw the current screen and the proposal as HTML mocks with `ui-mocks`, at the frames the design context lists.
+
+5. Ship the smallest coherent slice first.
 
 - Prioritize the smallest set of edits that removes the highest-friction point.
 
-5. Respect the organizer's standing rule for portrait phone screens.
+6. Route parity work to the consistency workflow.
 
-- One job per screen, a large title, grouped lists, one primary action, details
-  one tap deeper. Nothing clipped at phone width.
+- If recommendations require cross-screen label/order/icon parity, invoke `ui-consistency` to enforce the shared canonical pattern.
 
 ## Law-to-Decision Mapping
 
@@ -64,14 +68,13 @@ Use these mappings as a practical checklist.
 
 ### Fitts's Law
 
-- Ensure key controls are easy to hit and close to the thumb path on phones.
-- Keep the one primary action large and consistently placed.
+- Ensure key controls are easy to hit and close to the thumb path.
+- Keep the controls of the main task large and consistently placed.
 
 ### Jakob's Law + Mental Model
 
-- Keep navigation and form interactions familiar and predictable.
-- Reuse patterns already present in other screens and in the agreed mocks
-  (`openspec/mocks/`).
+- Keep navigation and playback interactions familiar and predictable.
+- Reuse the patterns people know from the app's category (see `music-app-ui` for players and mixers, `apple-hig` for iPhone and iPad) instead of inventing new ones.
 
 ### Miller's Law + Chunking + Working Memory
 
@@ -100,7 +103,7 @@ Use these mappings as a practical checklist.
 
 ### Peak-End Rule
 
-- Polish completion and failure endpoints (saved, claimed, applied, retry).
+- Polish completion and failure endpoints (save, added, synced, retry).
 - End flows with clear confirmation and obvious next action.
 
 ### Aesthetic-Usability Effect
@@ -114,6 +117,7 @@ Use these mappings as a practical checklist.
 - Solving every issue with more controls instead of fewer decisions.
 - Introducing inconsistent patterns across screens for local gains.
 - Shipping broad visual rewrites without validating critical flows.
+- Treating cross-screen standardization as ad-hoc edits instead of routing parity updates through `ui-consistency`.
 
 ## Output Template
 
@@ -125,10 +129,11 @@ When presenting recommendations, use this compact structure:
 - `Issue`: observed friction
 - `Change`: exact UI adjustment
 - `Expected outcome`: what gets easier/faster/clearer
+- `Mock`: link to the HTML mock, for layout changes
 - `Validation`: checks and manual scenario
 
 ## Sources
 
 - https://lawsofux.com/
 
-Use the laws as principles and restate recommendations in repo-specific terms.
+Use the laws as principles and restate recommendations in the app's own terms.
