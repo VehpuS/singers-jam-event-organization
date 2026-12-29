@@ -1,142 +1,71 @@
 ---
 name: design-audit
-description: >
-  UI and UX design audit for the singer jam web app in this repo. Use when
-  tasks mention auditing the design, improving visual hierarchy, simplifying a
-  screen, reviewing the HTML mocks in openspec/mocks, or polishing the admin,
-  participant, live facilitation (shared screen) or live participation (phone)
-  surfaces without changing core behavior.
+description: Audit an app's UI and UX with an approval-gated plan, then implement the approved phases. Use when asked to audit or review the design, improve visual hierarchy, simplify an interface, fix phone portrait, phone landscape or desktop layout, polish empty, loading and error states, or make the app feel more intentional and accessible without changing what it does.
+metadata:
+  version: "1.0.0"
+  source: https://github.com/VehpuS/skills
 ---
 
-# Design Audit for the Singer Jam App
+# Design audit
 
-Be exacting about hierarchy, spacing, typography, color, motion, and surface
-discipline. Preserve product behavior unless the user explicitly approves a
-behavior change.
+Be exacting about hierarchy, spacing, typography, color, motion and surface discipline. Preserve product behavior unless the user approves a behavior change.
 
-The app is one responsive web app (Next.js, Tailwind CSS, shadcn/ui) with four
-modes: admin, participant pre-event, live facilitation on a shared screen, and
-live participation on phones.
+Adapted from the `design-audit` skills of choir-lms, singing-synthesis and the singer jam app. The app-specific parts of those (surfaces, files, frames, code to leave alone) now come from the project's design context.
 
-## Startup: Project Discovery
+## Startup: read the context
 
-Before forming an opinion, discover the current design context. Search in three
-tiers and stop when you have enough.
+1. Read the project's design context file (see `design-context`; usually `docs/design-context.md`). If it is missing, create it first with that skill, and ask the user about what only they can say: who the users are and the feel the app should have.
+2. Read what it points to: the token and theme files, the app shell, the surfaces' files, the active OpenSpec change that owns the UI work, and the existing mocks.
+3. Walk the running app (or the browser tests' screenshots) through the context's **States to check**, at every frame in its **Platforms and frames** table: phone portrait 390 × 844, phone landscape 844 × 390 and desktop 1440 × 900 unless the context says otherwise. Also check the software keyboard over inputs, safe areas on a notched phone in landscape, and 200% text zoom.
+4. Summarize what you found, and what context is still missing, before recommending anything.
 
-### Tier 1: Known Files
+## Audit protocol
 
-Read these first when they exist and are relevant:
+### Step 1: Full audit
 
-- `README.md` (decisions and open questions tables)
-- `openspec/config.yaml` (product context and stack)
-- `openspec/changes/<change>/design.md` for the change that owns the surface,
-  especially its "Mocks" section
-- `openspec/mocks/index.html`, `openspec/mocks/mock.css`,
-  `openspec/mocks/<change>/*.html` (the agreed look)
-- the app's Tailwind theme and global CSS, and `components/ui/` (shadcn/ui)
+Review each surface in the context's **Surfaces** table against the 15 dimensions in [`references/audit-dimensions.md`](references/audit-dimensions.md). Start with the shell and the empty state, then follow the main task's path.
 
-### Tier 2: Pattern Fallback
+### Step 2: Jobs filter
 
-If Tier 1 is incomplete, search for:
+For every finding, decide whether to remove, simplify or elevate the element, with [`references/jobs-filter.md`](references/jobs-filter.md).
 
-- `**/globals.css`, `**/tailwind.config.*`, `**/*theme*`
-- `**/app/**/page.tsx`, `**/app/**/layout.tsx`
-- `**/components/**/*.tsx`
-- `CLAUDE.md`, `AGENTS.md`
-- the skills `laws-of-ux` and `modern-web-guidance`
-
-### Tier 3: Live App or Mock Walkthrough
-
-Run the app (or open the mocks) and inspect each audited screen in:
-
-- light and dark theme
-- portrait phone width (about 390px) and landscape / desktop
-- empty, populated, loading and error states where they exist
-
-Capture first-impression issues, navigation clarity, density, rhythm, and
-whether the app feels like one system.
-
-After discovery, summarize what you found and what context is still missing
-before presenting recommendations.
-
-## Standing Design Rules From the Organizer
-
-These came from review of the mocks and apply to every surface:
-
-- Every screen needs light and dark variants, and portrait and landscape.
-- Nothing may be clipped or need horizontal scroll at phone width.
-- Portrait phone screens stay calm: one job per screen, a large title, grouped
-  lists, one primary action, details one tap deeper.
-- The live facilitation screen is read from across a room: large type, high
-  contrast, minimal chrome.
-
-## Audit Protocol
-
-### Step 1: Full Audit
-
-Review each screen or surface against the 15 audit dimensions. Audit units:
-
-- shared shell and navigation
-- admin: event setup, playlist review and override, run of show
-- participant: song suggestions, part claims, applications, availability
-- live facilitation screen
-- live participation on phones
-
-Load `references/audit-dimensions.md` for the scoring criteria.
-
-### Step 2: Apply the Jobs Filter
-
-For every finding, decide whether the element should be removed, simplified, or
-elevated. Load `references/jobs-filter.md` for the checklist.
-
-### Step 3: Compile a Phased Plan
+### Step 3: Phased plan, with mocks
 
 Organize findings into:
 
-- Phase 1: critical hierarchy, usability, consistency, or responsiveness issues
-- Phase 2: refinement of spacing, typography, color, alignment, and iconography
-- Phase 3: polish in motion, empty states, loading states, and dialogs
-- design-system updates: Tailwind tokens, shared components, deprecated patterns
-- implementation notes: exact file, component, class or property, old value to
-  new value when practical
+- **Phase 1:** critical hierarchy, usability, consistency, accessibility or responsiveness problems
+- **Phase 2:** refinement of spacing, typography, color, alignment and iconography
+- **Phase 3:** polish in motion, empty, loading and error states, and dialogs
+- **Design-system updates:** tokens, shell rules, component variants, patterns to retire
+- **Implementation notes:** the exact file, component and property, with old and new values where practical
 
-Load `references/design-rules.md` while writing the plan.
+For every proposed change that alters layout or hierarchy, draw an HTML mock of the current screen and the proposal with the `ui-mocks` skill, at the frames it affects, and link the mocks from the plan. Follow [`references/design-rules.md`](references/design-rules.md) while writing the plan. Anything larger than one slice becomes an OpenSpec change (`openspec-propose`), with the mocks linked from its `design.md`.
 
-### Step 4: Wait for Approval
+### Step 4: Wait for approval
 
-Do not implement broad visual changes without presenting the phased plan first.
-If the user asked for implementation immediately, still present a compact audit
-summary and keep the first pass to the approved phase or the requested screen.
+Design choices are the owner's, so present the phased plan and mocks and wait before broad visual changes. If the user asked for implementation straight away, still show a compact summary and keep the first pass to the approved phase or the surface they named.
 
-## Scope Discipline
+Once a phase is approved, build it without further pauses, in incremental commits (see `openspec-incremental-implementation`), to match its mocks.
 
-Keep the work visual unless the user clearly asks for behavior changes.
-Load `references/scope-discipline.md` for examples and the decision tree.
+## Scope discipline
 
-## After Implementation
+Keep the work visual unless the user asks for behavior changes.
 
-After each approved phase:
+- **Touch:** layout, spacing, typography, color, component styling, motion, accessibility fixes tied to the surface, and copy that clarifies without changing the flow.
+- **Do not touch** the code in the context's **Out of scope for design work** list.
 
-1. Run focused validation for the touched surface (lint, typecheck, and a
-   screenshot check in light/dark and portrait/landscape).
-2. Summarize the before and after effect in screen-level terms.
-3. If the change reveals a reusable design rule, propose adding it to the
-   "Standing Design Rules" above or to the owning change's `design.md`.
-4. Update `README.md` only if the change alters repo structure, workflow, or
-   documented product direction.
-5. Flag remaining unapproved phases instead of rolling straight into them.
+[`references/scope-discipline.md`](references/scope-discipline.md) has the decision tree for gray areas.
 
-Load `references/post-implementation.md` for the full closeout protocol.
+## After each approved phase
 
-## Reference Loading Strategy
+Follow [`references/post-implementation.md`](references/post-implementation.md): validate with `check-changes` and the browser tests, compare before and after with screenshots at the frames the phase touched, record new rules in the design context or the owning spec, and name the phases still waiting for approval.
 
-| Step                      | Load                                |
-| ------------------------- | ----------------------------------- |
-| Starting audit            | `references/audit-dimensions.md`    |
-| Filtering findings        | `references/jobs-filter.md`         |
-| Writing the plan          | `references/design-rules.md`        |
-| Handling gray areas       | `references/scope-discipline.md`    |
-| Closing an approved phase | `references/post-implementation.md` |
+## Companion skills
 
-For cognitive friction, also use `laws-of-ux`. For HTML/CSS/browser API
-choices, use `modern-web-guidance`.
+Consult the ones the design context lists, and these when they apply:
+
+- `ui-consistency` for parity across screens
+- `laws-of-ux` for cognitive load, choice overload and flow friction
+- `apple-hig` for iPhone and iPad conventions, native or web
+- `music-app-ui` for players, transports, mixers, libraries and music icons
+- `modern-web-guidance` (web frontend kit) for current HTML and CSS techniques

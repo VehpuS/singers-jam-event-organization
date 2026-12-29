@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Shared skills are pinned in skills-lock.json. An edit made here would be
+      # overwritten by the next update, so it fails instead.
+      - run: node .agents/skills/sync-shared-skills/scripts/check-shared-skills.mjs
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check

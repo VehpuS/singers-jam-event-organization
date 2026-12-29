@@ -1,29 +1,21 @@
-# Audit Dimensions
+# Audit dimensions
 
-Score each screen or surface against these dimensions.
+Score each surface against these dimensions at every frame in the design context.
 
-| #   | Dimension              | What to evaluate in this repo                                                                                |
-| --- | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 1   | Visual hierarchy       | Is the one primary action obvious on each screen, in every mode?                              |
-| 2   | Spacing and rhythm     | Are gaps, card padding, and section transitions consistent across shell, cards, and dialogs?                  |
-| 3   | Typography             | Is the type scale consistent, and large enough on the shared live screen?                     |
-| 4   | Color                  | Do colors come from theme tokens and stay readable in both light and dark?                  |
-| 5   | Alignment and grid     | Do headers, cards, controls, and list rows align inside the shared layout gutter?               |
-| 6   | Components             | Are shadcn/ui components and shared app components reused instead of one-offs?                   |
-| 7   | Iconography            | Do icons (parts, claims, coverage, materials, status) use one semantic vocabulary?                                   |
-| 8   | Motion and transitions | Do dialog, drawer, and live run-of-show transitions feel intentional?                        |
-| 9   | Empty states           | Do empty playlists, suggestions, exercises, and applications point to the next action?                     |
-| 10  | Loading states         | Are sign-in, saving, recommender, and live-sync loading states informative and stable?                    |
-| 11  | Error states           | Do sign-in, save, validation, and offline issues explain how to recover?                               |
-| 12  | Theming                | Is there a complete light and dark theme with no rogue hard-coded values? |
-| 13  | Density                | Is a portrait phone screen calm (one job, one primary action) with no clipping?         |
-| 14  | Responsiveness         | Does it work in portrait and landscape, phone to desktop to projector?                   |
-| 15  | Accessibility          | Are contrast, touch targets, screen reader labels, focus, and reduced motion handled?                |
-
-## Recommended Audit Order
-
-1. Shared shell and navigation
-2. Participant pre-event (the most-used surface)
-3. Live participation on phones
-4. Live facilitation screen
-5. Admin flows
+| # | Dimension | What to evaluate |
+|---|---|---|
+| 1 | Visual hierarchy | Is the primary action of each state obvious (the first step when empty, the main task when full)? |
+| 2 | Spacing and rhythm | Are gaps, padding and section transitions consistent across the shell, cards and dialogs? |
+| 3 | Typography | Is one type scale used for titles, item names, body and secondary metadata? |
+| 4 | Color | Do surfaces, borders and accents come from the tokens, and stay readable in light and dark? |
+| 5 | Alignment and grid | Do the main regions share one page gutter and grid? |
+| 6 | Components | Are cards, chips, icon buttons and menus reused rather than restyled per use? |
+| 7 | Iconography | Do icons follow one semantic vocabulary, with labels where meaning is not universal? |
+| 8 | Motion and transitions | Do transitions feel intentional, keep orientation, and respect `prefers-reduced-motion`? |
+| 9 | Empty states | Does each empty state say why it is empty and offer the next step? |
+| 10 | Loading states | Is progress informative and the layout stable (no shift when content arrives)? |
+| 11 | Error states | Do errors say what happened and how to recover, in plain words? |
+| 12 | Theming | Does the app feel like one system, without leftover template styles or one-off values? |
+| 13 | Density | Is the main list or view scannable on a phone without wasted width or shrunken targets? |
+| 14 | Responsiveness | Does the layout hold in portrait, short landscape and wide desktop? |
+| 15 | Accessibility | Contrast, 44 × 44 px targets, accessible names, keyboard use, focus order, status for screen readers, text zoom. |
