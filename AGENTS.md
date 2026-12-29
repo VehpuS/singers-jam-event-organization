@@ -30,6 +30,7 @@ Skills live in `.agents/skills/<name>/SKILL.md`; `.claude/skills/<name>` is a sy
 | `code-move-checkpointed` | Moving code between files with progress markers kept in the files. Shared. |
 | `park-follow-up`, `fix-bug`, `check-changes`, `acceptance-tests`, `browser-tests` | Recording non-blocking findings, reproducing bugs with a failing test first, what to run before calling work done, turning spec scenarios into tests, and browser tests. Shared. |
 | `merge-permission` | Open the PR and get CI green, then ask before merging unless permission was given for that work. Shared. |
+| `sync-shared-skills` | Sending an edit to a shared skill back to VehpuS/skills, and moving to a newer version. CI runs its check. Shared. |
 | `design-context` | Keeping `docs/design-context.md` current: the screens, tokens, mocks and agreed design rules the design skills read. Shared. |
 | `design-audit` | Auditing and polishing a screen or mock without changing behavior. Shared. |
 | `ui-mocks` | Making HTML mocks in `openspec/mocks/` before building UI. Shared. |
@@ -38,4 +39,4 @@ Skills live in `.agents/skills/<name>/SKILL.md`; `.claude/skills/<name>` is a sy
 
 To regenerate the OpenSpec skills after upgrading the CLI, run `openspec update`. To add a new repo skill, add `.agents/skills/<name>/SKILL.md` and a matching symlink in `.claude/skills/`.
 
-The skills marked Shared come from [VehpuS/skills](https://github.com/VehpuS/skills), installed by the `skills` CLI and pinned by commit in `skills-lock.json`. They hold no facts about this app; the design skills read them from `docs/design-context.md`. Don't edit them here: change them in VehpuS/skills, then run `npx skills@1.12.2 update <skill>` (VehpuS/skills is private, so this needs `gh auth login`).
+The skills marked Shared come from [VehpuS/skills](https://github.com/VehpuS/skills), installed by the `skills` CLI and pinned by commit in `skills-lock.json`. They hold no facts about this app; the design skills read them from `docs/design-context.md`. Don't edit them here: change them in VehpuS/skills (the `sync-shared-skills` skill says how), then run `npx skills@1.12.2 update <skill>` (VehpuS/skills is private, so this needs `gh auth login`). CI fails when a skill no longer matches the lock; `node .agents/skills/sync-shared-skills/scripts/check-shared-skills.mjs` runs the same check here.

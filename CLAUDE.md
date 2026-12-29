@@ -16,4 +16,15 @@ openspec status --change "<change-name>"
 openspec validate --all --strict
 ```
 
-App commands will be added here by `add-app-foundation`.
+App, from the repo root with Node 22 (CI runs the same ones):
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run format:check
+npm run typecheck
+npm test                 # Vitest; one file: npx vitest run <file>
+npx next build
+npm run test:e2e         # Playwright, against the production build; needs Postgres and the environment in .github/workflows/ci.yml
+```
